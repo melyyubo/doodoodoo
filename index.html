@@ -531,7 +531,7 @@ function groups(me) {
   add("先冷凍", nm("f:", D.ice[me]), "one");
   add("食材", nm("f:", D.food[me]));
   add("公共裝備", nm("g:", D.pub[me]), "three");
-  add("一定要帶", MUST.concat(SWIM.includes(me) ? ["泳衣"] : []).map((x, i) => ["m" + i, x]), "three");
+  add("一定要帶", MUST.concat(SWIM.includes(me) ? ["泳衣"] : [], "毛巾或毛巾衣").map((x, i) => ["m" + i, x]), "three");
   D.dishes[me].filter(no => OWN.includes(no)).forEach(no => add(D.dish[no].t, (D.dish[no].own || D.dish[no].ing).map((x, i) => [no + (D.dish[no].own ? "o" : "i") + i, x]).concat([[no + "g", no === "P1" ? "烤好、裝盒" : "器具：" + D.dish[no].gear]])));
   add("我的分工", t.tasks.map((x, i) => ["t" + i, x]), "one");
   return g;

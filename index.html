@@ -342,6 +342,7 @@ body[data-v=me] .pk{margin-bottom:12px}
 .awbig{font-size:18px;font-weight:900;color:#5a2e6b;margin:0}.awvr{padding:8px 0;border-top:1px dashed var(--bd)}.awvr:first-child{border-top:0}.awvr p{margin:0 0 6px;font-weight:900}.awpp{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.awpp button{border:2px solid transparent;background:#f3e2f6;border-radius:12px;padding:4px 0;cursor:pointer;color:var(--ink)}.awpp button[aria-pressed="true"]{border-color:#c993d6;background:#c993d6;color:#fff}.awpp .av{width:22px;height:33px;display:block;margin:0 auto}.awpp small{font-size:11px;font-weight:700}
 .awc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.awc div{background:#fff3c4;border-radius:16px;padding:10px;text-align:center}.awc .av{width:40px;height:60px;display:block;margin:0 auto 4px}.awc b{display:block;font-size:18px}.awc small{display:block;font-weight:700;color:#a0559f}
 .mub{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:50;width:44px;height:44px;border-radius:50%;border:0;background:#fff6d6;color:#a0559f;box-shadow:0 2px 10px #0002;display:grid;place-items:center;cursor:pointer;opacity:.75}.mub svg{width:20px;height:20px}.mub.on{background:#c993d6;color:#fff;opacity:1;animation:mub 1.2s ease-in-out infinite}@keyframes mub{50%{transform:scale(1.08)}}@media (prefers-reduced-motion:reduce){.mub.on{animation:none}}
+.cam canvas.free{touch-action:none;cursor:grab}.ctool{margin:10px 0 0}.ctool:empty{display:none}.ctool .row{margin-top:10px;flex-wrap:wrap}.ctl-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.ctl-h .av{width:24px;height:36px}.ctl-h b{flex:1;font-size:18px}
 .cfl{background:var(--card);border-radius:99px;padding:10px 20px;min-height:48px;font-weight:900}
 .awl span{font-size:15px}
 </style>
@@ -426,6 +427,7 @@ body[data-v=me] .pk{margin-bottom:12px}
 <section class="view" id="v-shop"><div id="shop"></div></section>
 <section class="view" id="v-cam"><h2>鏟子超人相機</h2><p class="lead">小人會在畫面裡走來走去。對著溫泉拍！</p>
 <div class="cam" id="camw"><video id="cv" playsinline muted autoplay></video><img id="cimg" alt="" hidden><canvas id="cov"></canvas><div class="cdn" id="cdn"></div></div>
+<div class="ctool" id="ctool"></div>
 <div class="crow"><button class="shut" id="csh" aria-label="拍照"></button></div>
 <p class="hint" id="chint" style="text-align:center"></p>
 <div class="box ck"><h3>模式</h3><div class="seg3" id="cmode"></div><h3>誰要出場</h3><div class="cwho" id="cwho"></div><h3>濾鏡</h3><div class="seg3" id="cflt"></div>
@@ -1443,9 +1445,15 @@ function sprite(L, px = 1) {
     for (let x = 8; x <= 14; x++) over.push([-2, x, st(x)]); for (let x = 6; x <= 15; x++) over.push([-1, x, st(x)]);
     for (let x = 5; x <= 15; x++) over.push([0, x, st(x)]); for (const x of [5, 8, 11, 14]) over.push([1, x, "U1"]); }
   if (L.logo) { for (const [y, x] of [[13, 7], [13, 8], [14, 7], [14, 8]]) if (g[y][x] === "T") g[y][x] = "W"; }
+  if (L.pose === "cheer" || L.pose === "lie") { const sl = g[13][1] === "K" ? "T" : g[13][1]; for (let y = 13; y <= 16; y++) { for (const x of [0, 1, 14, 15]) g[y][x] = "."; g[y][2] = g[y][2] === "." ? "K" : g[y][2]; g[y][13] = g[y][13] === "." ? "K" : g[y][13]; if (g[y][2] !== "K") g[y][2] = "K"; if (g[y][13] !== "K") g[y][13] = "K"; }
+    for (let y = 6; y <= 12; y++) { g[y][0] = "K"; g[y][1] = y < 8 ? "S" : sl; g[y][14] = y < 8 ? "S" : sl; g[y][15] = "K"; } g[5][0] = "."; g[5][1] = "K"; g[5][14] = "K"; g[5][15] = "."; }
+  if (L.pose === "sit" || L.pose === "lie") { const X = L.tights ? "J" : L.shorts === false ? "P" : "S";
+    const rows = L.pose === "sit" ? ["...KPPPPPPPPK...", "..KPPPPPPPPPPKK.", "..KPPPKKKPPPXXXK", "...KXXK..KKKKOOK", "...KXXK......KK.", "..KOOOK.........", "..KKKKK........."]
+      : ["...KPPPPPPPPK...", "....KPPPPPPK....", "....KXXKKXXK....", ".....KXXXXK.....", "......KXXK......", ".....KOOOOK.....", ".....KKKKKK....."];
+    g.splice(17, g.length - 17, ...rows.map(r => r.replace(/X/g, X).split(""))); if (L.tights) C.J = L.tights; }
   let out = "";
-  const oy = 26 - n;
-  for (let y = 0; y < n; y++) { let x = 0; while (x < 16) { const c = g[y][x]; let w = 1; while (x + w < 16 && g[y][x + w] === c) w++; if (c !== ".") out += `<rect x="${x}" y="${y + oy}" width="${w}" height="1" fill="${C[c]}"/>`; x += w; } }
+  const NN = g.length, oy = 26 - NN;
+  for (let y = 0; y < NN; y++) { let x = 0; while (x < 16) { const c = g[y][x]; let w = 1; while (x + w < 16 && g[y][x + w] === c) w++; if (c !== ".") out += `<rect x="${x}" y="${y + oy}" width="${w}" height="1" fill="${C[c]}"/>`; x += w; } }
   for (const [y, x, c] of over) out += `<rect x="${x}" y="${y + oy}" width="1" height="1" fill="${C[c]}"/>`;
   return `<svg viewBox="0 0 16 26" shape-rendering="crispEdges" aria-hidden="true">${out}</svg>`;
 }
@@ -1685,12 +1693,35 @@ function nowCard() { const n = new Date(), key = (n.getMonth() + 1) + "/" + n.ge
   const cur = pl[ci], nx = pl[ci + 1] || (D.trip[di + 1] && dayPlan(D.trip[di + 1])[0]), nxDay = pl[ci + 1] ? "" : D.trip[di + 1] ? D.trip[di + 1][0] : "";
   return `<div class="nw"><p class="nw-h">${IC.cal}${esc(key)} 現在要做什麼</p>${cur ? row("現在", cur[1]) : ""}${nx ? row("接下來", nx[1], nxDay) : ""}${!cur && !nx ? `<p class="hint">今天沒有排行程。</p>` : ""}<a class="nw-l" href="#trip">看完整行程 →</a></div>`; }
 /* camera */
-const CMODES = [["walk", "散步"], ["run", "跑溫泉"], ["line", "排排站"]];
+const CMODES = [["free", "自由擺"], ["walk", "散步"], ["run", "跑溫泉"], ["line", "排排站"]];
+const POSES = [["stand", "站著"], ["sit", "坐下翹腳"], ["lie", "躺著翹腳"], ["cheer", "萬歲"]];
 const CFLT = [["none", "原色", ""], ["warm", "暖光", "sepia(.25) saturate(1.3) brightness(1.05)"], ["night", "夜晚提亮", "brightness(1.6) contrast(1.1)"], ["snow", "雪夜", "saturate(.8) hue-rotate(15deg) brightness(1.1)"]];
 const PMIS = ["七個人一起在溫泉裡比愛心", "拍到有人正在剝蒜頭", "跟小人排成一排，學他們的姿勢", "全員一起跳起來，拍到都在空中", "所有人用頭燈從下巴往上照，拍鬼臉", "讓小人看起來在泡你的腳", "鏟子超人英雄合照：每人拿一樣工具擺姿勢", "偷拍到小主人在笑，不能被發現", "找一顆長得像某個隊友的石頭", "假裝溫泉超燙，拍出最誇張的表情", "全員背對鏡頭，數到三一起回頭", "跟甜點大賽的作品拍一張廣告照"];
 let cst = null, cfac = "environment", craf = 0, csrc = null, ACT = [], at0 = 0, clt = 0, SNOW = [];
 const CIM = {};
-const cimg = id => { if (!CIM[id]) { const im = new Image(); let s = AV[id] || ""; s = s.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="260" '); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s); CIM[id] = im; } return CIM[id]; };
+const cimg = (id, pose) => { const ck = id + ":" + (pose || "stand"); if (!CIM[ck]) { const im = new Image(); let s = AV[id] || ""; if (pose && pose !== "stand") { const k = skins(id), i = (+S.k[id] || 0) % k.length; s = sprite(Object.assign({}, k[i][1], {pose})); } s = s.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="260" '); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s); CIM[ck] = im; } return CIM[ck]; };
+
+/* free placement */
+const cpOf = (id, i) => { S.cp = S.cp || {}; if (!S.cp[id]) S.cp[id] = {x: (i + .5) / D.team.length, y: .95, p: "stand", s: 1, f: false}; return S.cp[id]; };
+function freeBox(a, W, H) { const c = cpOf(a.id, D.team.findIndex(tm => tm.id === a.id)), h = H * .2 * c.s, w = h * 16 / 26;
+  return c.p === "lie" ? {c, h, w, x: c.x * W - h / 2, y: c.y * H - w, bw: h, bh: w} : {c, h, w, x: c.x * W - w / 2, y: c.y * H - h, bw: w, bh: h}; }
+function drawFree(x, W, H) { ACT.forEach(a => { const b = freeBox(a, W, H), im = cimg(a.id, b.c.p);
+  if (b.c.p === "sit") { x.fillStyle = "rgba(120,110,130,.9)"; x.beginPath(); x.ellipse(b.x + b.w * .45, b.y + b.h * .86, b.w * .55, b.h * .09, 0, 0, 7); x.fill(); }
+  x.save(); x.imageSmoothingEnabled = false;
+  if (b.c.p === "lie") { x.translate(b.x + b.bw / 2, b.y + b.bh / 2); x.rotate(-Math.PI / 2); if (b.c.f) x.scale(1, -1); if (im.complete && im.naturalWidth) x.drawImage(im, -b.w / 2, -b.h / 2, b.w, b.h); x.restore(); }
+  else { if (b.c.f) { x.translate(b.x + b.w / 2, 0); x.scale(-1, 1); x.translate(-(b.x + b.w / 2), 0); } if (im.complete && im.naturalWidth) x.drawImage(im, b.x, b.y, b.w, b.h); x.restore(); if (b.c.p !== "cheer") hat(x, b.x, b.y + (b.h - b.h) , b.w, b.h); else hat(x, b.x, b.y, b.w, b.h); }
+  if (ui.csel === a.id && !x.__cap) { x.save(); x.setLineDash([W * .012, W * .01]); x.strokeStyle = "#fff"; x.lineWidth = Math.max(2, W * .005); x.strokeRect(b.x - 4, b.y - 4, b.bw + 8, b.bh + 8); x.restore(); } }); }
+function renderTool() { const el = $("ctool"); if (!el) return; if ((S.cm || "walk") !== "free") { el.innerHTML = ""; return; }
+  if (!ui.csel || !P[ui.csel]) { el.innerHTML = `<p class="hint" style="margin:0;text-align:center">點畫面裡的小人選他，按住拖曳移動。</p>`; return; }
+  const c = cpOf(ui.csel, D.team.findIndex(tm => tm.id === ui.csel));
+  el.innerHTML = `<div class="ctl-h">${av(ui.csel)}<b>${esc(P[ui.csel].name)}</b><button class="lnk" id="cdone">完成</button></div><div class="seg3">${POSES.map(([k, l]) => `<button data-cp="${k}" aria-pressed="${c.p === k}">${l}</button>`).join("")}</div>
+    <div class="row"><button class="btn w" id="cfl2">左右翻轉</button><button class="btn w" id="csz-">縮小</button><button class="btn w" id="csz+">放大</button></div>`; }
+(function () { let drag = null; const pos = e => { const r = $("cov").getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, r]; };
+  document.addEventListener("pointerdown", e => { if (e.target.id !== "cov" || (S.cm || "walk") !== "free") return; const [fx, fy, r] = pos(e); let hit = null;
+    for (let i = ACT.length - 1; i >= 0; i--) { const b = freeBox(ACT[i], r.width, r.height); if (fx * r.width >= b.x - 6 && fx * r.width <= b.x + b.bw + 6 && fy * r.height >= b.y - 6 && fy * r.height <= b.y + b.bh + 6) { hit = ACT[i]; break; } }
+    if (!hit) { ui.csel = null; renderTool(); return; } e.preventDefault(); ui.csel = hit.id; const c = cpOf(hit.id, 0); drag = {id: hit.id, dx: c.x - fx, dy: c.y - fy}; ACT.push(ACT.splice(ACT.indexOf(hit), 1)[0]); $("cov").setPointerCapture(e.pointerId); renderTool(); });
+  document.addEventListener("pointermove", e => { if (!drag) return; const [fx, fy] = pos(e), c = S.cp[drag.id]; c.x = Math.max(0, Math.min(1, fx + drag.dx)); c.y = Math.max(.1, Math.min(1.05, fy + drag.dy)); });
+  document.addEventListener("pointerup", () => { if (drag) { drag = null; save(); } }); })();
 function camActors() { const ids = D.team.map(t => t.id).filter(id => !(S.cx || {})[id]); at0 = performance.now(); ACT = ids.map((id, i) => ({id, i, n: ids.length, x: .1 + .8 * Math.random(), dir: Math.random() < .5 ? -1 : 1, sp: .05 + Math.random() * .05, ph: Math.random() * 6})); }
 function renderCam() { Object.keys(CIM).forEach(k => delete CIM[k]); S.cm = S.cm || "walk"; S.cf = S.cf || "none";
   $("cmode").innerHTML = CMODES.map(([k, l]) => `<button data-cm="${k}" aria-pressed="${S.cm === k}">${l}</button>`).join("");
@@ -1699,7 +1730,7 @@ function renderCam() { Object.keys(CIM).forEach(k => delete CIM[k]); S.cm = S.cm
   $("ctm").textContent = "3 秒倒數：" + (S.ctm ? "開" : "關"); $("cmo").textContent = "顯示在照片上：" + (S.cmo ? "開" : "關");
   $("cmt").textContent = S.cmi != null ? PMIS[S.cmi] : "還沒抽";
   const f = CFLT.find(x => x[0] === S.cf)[2]; $("cv").style.filter = f; $("cimg").style.filter = f;
-  if (!ACT.length || ACT.length !== D.team.filter(x => !(S.cx || {})[x.id]).length) camActors(); }
+  if (!ACT.length || ACT.length !== D.team.filter(x => !(S.cx || {})[x.id]).length) camActors(); $("cov").classList.toggle("free", S.cm === "free"); renderTool(); }
 async function camStart() { camStop(); const v = $("cv"); if (!csrc) { $("cimg").hidden = true; }
   craf = requestAnimationFrame(camLoop);
   if (csrc) return;
@@ -1716,9 +1747,10 @@ function drawAct(x, a, px, py, w, h, flip) { const im = cimg(a.id); x.save(); x.
 function drawOv(x, W, H, t, dt) { const h = H * .2, w = h * 16 / 26, mode = S.cm || "walk";
   if (!SNOW.length) for (let i = 0; i < 40; i++) SNOW.push([Math.random(), Math.random(), .3 + Math.random() * .7]);
   x.fillStyle = "rgba(255,255,255,.85)"; SNOW.forEach(s => { s[1] = (s[1] + dt * .00004 * (1 + s[2])) % 1; x.beginPath(); x.arc(s[0] * W, s[1] * H, Math.max(1.5, W * .004 * s[2]), 0, 7); x.fill(); });
+  if (mode === "free") drawFree(x, W, H);
   if (mode === "run") { steam(x, W, H, t); pool(x, W, H, false); }
   const soaked = [];
-  ACT.forEach(a => { let px, py, flip = false; const base = H * .97 - h - (a.i % 2) * H * .03;
+  if (mode !== "free") ACT.forEach(a => { let px, py, flip = false; const base = H * .97 - h - (a.i % 2) * H * .03;
     if (mode === "walk") { a.x += a.dir * a.sp * dt / 1000; if (a.x > .95) { a.x = .95; a.dir = -1; } if (a.x < .05) { a.x = .05; a.dir = 1; } flip = a.dir < 0; px = a.x * W - w / 2; py = base - Math.abs(Math.sin(t / 130 + a.ph)) * h * .06; }
     else if (mode === "line") { px = W * (a.i + .5) / a.n - w / 2; py = base - Math.abs(Math.sin(t / 300 + a.i * .6)) * h * .08; }
     else { const cyc = 10000, p = ((t - at0) % cyc) / 1000 - a.i * .45, slot = W * (.5 + (a.i - (a.n - 1) / 2) * (.8 / Math.max(a.n, 1))) - w / 2, gy = H * .97 - h, sy = H * .9 - h * .5;
@@ -1741,7 +1773,7 @@ function pixFilter(x, W, H, k) { if (k === "none") return; const d = x.getImageD
 async function capture() { const W = 1080, H = 1440, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"); x.fillStyle = "#2a2040"; x.fillRect(0, 0, W, H);
   const v = $("cv"), src = csrc ? $("cimg") : v, sw = csrc ? src.naturalWidth : v.videoWidth, sh = csrc ? src.naturalHeight : v.videoHeight;
   if (sw && sh) { const s = Math.max(W / sw, H / sh), dw = sw * s, dh = sh * s; x.save(); if (!csrc && cfac === "user") { x.translate(W, 0); x.scale(-1, 1); } const f = CFLT.find(q => q[0] === S.cf); if (CFX && f[2]) x.filter = f[2]; x.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh); x.restore(); if (!CFX) pixFilter(x, W, H, S.cf); }
-  drawOv(x, W, H, performance.now(), 0); boom({particleCount: 60});
+  x.__cap = true; drawOv(x, W, H, performance.now(), 0); boom({particleCount: 60});
   let url = ""; try { url = c.toDataURL("image/jpeg", .9); } catch (e) {}
   const m = document.createElement("div"); m.className = "shotm"; m.innerHTML = url ? `<div class="shotin"><img src="${url}" alt="照片"><p>長按圖片，存到相簿</p><div class="row" style="justify-content:center"><button class="btn" id="shsh" hidden>分享／存檔</button><button class="btn w" id="shx">關閉</button></div></div>` : `<div class="shotin"><p>存不了照片，請直接截圖。</p><div class="row" style="justify-content:center"><button class="btn w" id="shx">關閉</button></div></div>`;
   document.body.appendChild(m);
@@ -1810,7 +1842,11 @@ document.addEventListener("click", async e => {
   if (b.dataset.tab) { ui.tab = b.dataset.tab; renderMe(); return; }
   if (b.dataset.day) { ui.day = b.dataset.day; renderTrip(); return; }
   if (id === "mub") { if (mu.on) { muStop(); S.mu = true; } else { S.mu = false; muStart(); } save(); return; }
-  if (b.dataset.cm) { S.cm = b.dataset.cm; save(); camActors(); renderCam(); return; }
+  if (b.dataset.cp) { cpOf(ui.csel, 0).p = b.dataset.cp; save(); renderTool(); return; }
+  if (id === "cfl2") { const c = cpOf(ui.csel, 0); c.f = !c.f; save(); return; }
+  if (id === "csz-" || id === "csz+") { const c = cpOf(ui.csel, 0); c.s = Math.max(.5, Math.min(2.2, c.s * (id === "csz+" ? 1.2 : 1 / 1.2))); save(); return; }
+  if (id === "cdone") { ui.csel = null; renderTool(); return; }
+  if (b.dataset.cm) { S.cm = b.dataset.cm; ui.csel = null; save(); camActors(); renderCam(); return; }
   if (b.dataset.cf) { S.cf = b.dataset.cf; save(); renderCam(); return; }
   if (b.dataset.cw) { S.cx = S.cx || {}; S.cx[b.dataset.cw] = !S.cx[b.dataset.cw]; if (D.team.every(tm => S.cx[tm.id])) S.cx[b.dataset.cw] = false; save(); camActors(); renderCam(); return; }
   if (id === "cflip") { csrc = null; $("cimg").hidden = true; cfac = cfac === "user" ? "environment" : "user"; camStart(); return; }

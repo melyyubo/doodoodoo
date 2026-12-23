@@ -1781,7 +1781,7 @@ async function capture() { const W = 1080, H = 1440, c = document.createElement(
 function shutter() { if (!S.ctm) { capture(); return; } let n = 3; const el = $("cdn"); el.textContent = n; el.classList.add("on"); beep(1); const iv = setInterval(() => { n--; if (n > 0) { el.textContent = n; beep(1); } else { clearInterval(iv); el.textContent = ""; el.classList.remove("on"); capture(); } }, 1000); }
 document.addEventListener("change", e => { if (e.target.id !== "cfile") return; const f = e.target.files && e.target.files[0]; if (!f) return; const im = $("cimg"); im.onload = () => { csrc = true; im.hidden = false; $("cv").hidden = true; if (cst) { cst.getTracks().forEach(x => x.stop()); cst = null; } $("chint").textContent = "用照片模式。按「換前／後鏡頭」回到相機。"; }; im.src = URL.createObjectURL(f); e.target.value = ""; });
 /* award */
-const AWV = ["勞動最光榮獎（最常默默做事）", "嘟嘟嘟獎（最常喊上車）", "挖池超人獎", "最佳廚神", "最好笑的人"];
+const AWV = ["勞動最光榮獎（最常默默做事）", "嘟嘟嘟獎（最常喊上車）", "挖池超人獎", "最佳廚神", "最好笑的人", "廚餘獎（吃最多的人）"];
 const angelOf = id => D.team.find(t => D.angel[t.id] === id);
 function renderAward() { const A = S.aw = S.aw || {a: 0, m: {}, v: {}}, team = D.team;
   $("awa").innerHTML = `<ul class="awl">${team.map((tm, i) => { const an = angelOf(tm.id); return `<li>${av(tm.id)}<span><b>${esc(tm.name)}</b> 的小天使</span>${i < A.a && an ? `<em>${av(an.id)}${esc(an.name)}</em>` : `<em class="q">？</em>`}</li>`; }).join("")}</ul><div class="row">${A.a < team.length ? `<button class="btn y" id="awan">翻下一個（${A.a}/${team.length}）</button>` : ""}${A.a ? `<button class="btn w" id="awar">全部蓋起來</button>` : ""}</div>`;

@@ -343,6 +343,7 @@ body[data-v=me] .pk{margin-bottom:12px}
 .awc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.awc div{background:#fff3c4;border-radius:16px;padding:10px;text-align:center}.awc .av{width:40px;height:60px;display:block;margin:0 auto 4px}.awc b{display:block;font-size:18px}.awc small{display:block;font-weight:700;color:#a0559f}
 .mub{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:50;width:44px;height:44px;border-radius:50%;border:0;background:#fff6d6;color:#a0559f;box-shadow:0 2px 10px #0002;display:grid;place-items:center;cursor:pointer;opacity:.75}.mub svg{width:20px;height:20px}.mub.on{background:#c993d6;color:#fff;opacity:1;animation:mub 1.2s ease-in-out infinite}@keyframes mub{50%{transform:scale(1.08)}}@media (prefers-reduced-motion:reduce){.mub.on{animation:none}}
 .cam canvas.free{touch-action:none;cursor:grab}.ctool{margin:10px 0 0}.ctool:empty{display:none}.ctool .row{margin-top:10px;flex-wrap:wrap}.ctl-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.ctl-h .av{width:24px;height:36px}.ctl-h b{flex:1;font-size:18px}
+.awcb{display:block;margin:8px auto 0;border:0;border-radius:99px;background:#c993d6;color:#fff;font:inherit;font-weight:900;font-size:13px;padding:8px 14px;min-height:36px;cursor:pointer}
 .cfl{background:var(--card);border-radius:99px;padding:10px 20px;min-height:48px;font-weight:900}
 .awl span{font-size:15px}
 </style>
@@ -1711,13 +1712,14 @@ function drawFree(x, W, H) { ACT.forEach(a => { const b = freeBox(a, W, H), im =
   if (b.c.p === "lie") { x.translate(b.x + b.bw / 2, b.y + b.bh / 2); x.rotate(-Math.PI / 2); if (b.c.f) x.scale(1, -1); if (im.complete && im.naturalWidth) x.drawImage(im, -b.w / 2, -b.h / 2, b.w, b.h); x.restore(); }
   else { if (b.c.f) { x.translate(b.x + b.w / 2, 0); x.scale(-1, 1); x.translate(-(b.x + b.w / 2), 0); } if (im.complete && im.naturalWidth) x.drawImage(im, b.x, b.y, b.w, b.h); x.restore(); if (b.c.p !== "cheer") hat(x, b.x, b.y + (b.h - b.h) , b.w, b.h); else hat(x, b.x, b.y, b.w, b.h); }
   if (ui.csel === a.id && !x.__cap) { x.save(); x.setLineDash([W * .012, W * .01]); x.strokeStyle = "#fff"; x.lineWidth = Math.max(2, W * .005); x.strokeRect(b.x - 4, b.y - 4, b.bw + 8, b.bh + 8); x.restore(); } }); }
-function renderTool() { const el = $("ctool"); if (!el) return; if ((S.cm || "walk") !== "free") { el.innerHTML = ""; return; }
+function renderTool() { const el = $("ctool"); if (!el) return;
+  if (ui.cert) { el.innerHTML = `<div class="ctl-h">${av(ui.cert[1])}<b>獎狀框：${esc(P[ui.cert[1]].name)}・${esc(ui.cert[0])}</b><button class="lnk" id="cxc">拿掉</button></div><p class="hint" style="margin:0">得獎的人站中間，旁邊的人可以一起入鏡。</p>`; return; } if ((S.cm || "walk") !== "free") { el.innerHTML = ""; return; }
   if (!ui.csel || !P[ui.csel]) { el.innerHTML = `<p class="hint" style="margin:0;text-align:center">點畫面裡的小人選他，按住拖曳移動。</p>`; return; }
   const c = cpOf(ui.csel, D.team.findIndex(tm => tm.id === ui.csel));
   el.innerHTML = `<div class="ctl-h">${av(ui.csel)}<b>${esc(P[ui.csel].name)}</b><button class="lnk" id="cdone">完成</button></div><div class="seg3">${POSES.map(([k, l]) => `<button data-cp="${k}" aria-pressed="${c.p === k}">${l}</button>`).join("")}</div>
     <div class="row"><button class="btn w" id="cfl2">左右翻轉</button><button class="btn w" id="csz-">縮小</button><button class="btn w" id="csz+">放大</button></div>`; }
 (function () { let drag = null; const pos = e => { const r = $("cov").getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, r]; };
-  document.addEventListener("pointerdown", e => { if (e.target.id !== "cov" || (S.cm || "walk") !== "free") return; const [fx, fy, r] = pos(e); let hit = null;
+  document.addEventListener("pointerdown", e => { if (e.target.id !== "cov" || (S.cm || "walk") !== "free" || ui.cert) return; const [fx, fy, r] = pos(e); let hit = null;
     for (let i = ACT.length - 1; i >= 0; i--) { const b = freeBox(ACT[i], r.width, r.height); if (fx * r.width >= b.x - 6 && fx * r.width <= b.x + b.bw + 6 && fy * r.height >= b.y - 6 && fy * r.height <= b.y + b.bh + 6) { hit = ACT[i]; break; } }
     if (!hit) { ui.csel = null; renderTool(); return; } e.preventDefault(); ui.csel = hit.id; const c = cpOf(hit.id, 0); drag = {id: hit.id, dx: c.x - fx, dy: c.y - fy}; ACT.push(ACT.splice(ACT.indexOf(hit), 1)[0]); $("cov").setPointerCapture(e.pointerId); renderTool(); });
   document.addEventListener("pointermove", e => { if (!drag) return; const [fx, fy] = pos(e), c = S.cp[drag.id]; c.x = Math.max(0, Math.min(1, fx + drag.dx)); c.y = Math.max(.1, Math.min(1.05, fy + drag.dy)); });
@@ -1744,9 +1746,28 @@ function pool(x, W, H, front) { const cx = W / 2, cy = H * .9, rx = W * .44, ry 
   else { x.fillStyle = "rgba(120,200,210,.7)"; x.fill(); } x.restore(); }
 function steam(x, W, H, t) { x.save(); x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = Math.max(2, W * .007); x.lineCap = "round"; [.3, .5, .7].forEach((p, i) => { const bx = W * p, by = H * .8, o = Math.sin(t / 600 + i) * W * .015; x.beginPath(); x.moveTo(bx, by); x.bezierCurveTo(bx + o + W * .03, by - H * .05, bx - o - W * .03, by - H * .09, bx + o, by - H * .14); x.stroke(); }); x.restore(); }
 function drawAct(x, a, px, py, w, h, flip) { const im = cimg(a.id); x.save(); x.imageSmoothingEnabled = false; if (flip) { x.translate(px + w / 2, 0); x.scale(-1, 1); x.translate(-(px + w / 2), 0); } if (im.complete && im.naturalWidth) x.drawImage(im, px, py, w, h); x.restore(); hat(x, px, py, w, h); }
+
+/* award certificate frame */
+function certFrame(x, W, H) { const [aw, id] = ui.cert, nm = P[id] ? P[id].name : "", b = W * .06, top = H * .17, bot = H * .15, SF = '"Noto Serif TC","Songti TC",serif';
+  x.save(); x.fillStyle = "#fff6d6"; x.beginPath(); x.rect(0, 0, W, H); x.rect(b, top, W - b * 2, H - top - bot); x.fill("evenodd");
+  const ln = (o, c, w) => { x.strokeStyle = c; x.lineWidth = w; x.strokeRect(o, o, W - o * 2, H - o * 2); };
+  ln(W * .018, "#c993d6", W * .01); ln(W * .035, "#c9a227", W * .004);
+  x.strokeStyle = "#c9a227"; x.lineWidth = W * .006; x.strokeRect(b, top, W - b * 2, H - top - bot);
+  const px = W * .012, holly = (cx, cy) => { const g = [[0, 1, "#2f7d4a"], [1, 0, "#2f7d4a"], [1, 1, "#2f7d4a"], [2, 1, "#2f7d4a"], [1, 2, "#2f7d4a"], [3, 2, "#c8372d"], [2, 3, "#c8372d"], [3, 3, "#c8372d"]]; g.forEach(([i, j, c]) => { x.fillStyle = c; x.fillRect(cx + i * px, cy + j * px, px, px); }); };
+  holly(W * .045, H * .03); holly(W - W * .045 - px * 4, H * .03); holly(W * .045, H - H * .03 - px * 4); holly(W - W * .045 - px * 4, H - H * .03 - px * 4);
+  x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#5a2e6b"; x.font = `900 ${W * .085}px ${SF}`; x.fillText("獎　狀", W / 2, top * .42);
+  x.font = `700 ${W * .036}px "Noto Sans TC",sans-serif`; x.fillStyle = "#a0559f"; x.fillText("頒給　" + nm, W / 2, top * .8);
+  x.fillStyle = "#5a2e6b"; x.font = `900 ${W * .062}px ${SF}`; x.fillText(aw, W / 2, H - bot * .6, W * .62);
+  x.font = `700 ${W * .026}px "Noto Sans TC",sans-serif`; x.fillStyle = "#8a7a5a"; x.fillText("鏟子超人嘟嘟嘟・二子溫泉・2026.12.27", W / 2, H - bot * .24);
+  const sx = W - b - W * .09, sy = H - bot * .55, sr = W * .055; x.fillStyle = "rgba(200,55,45,.9)"; x.beginPath(); x.arc(sx, sy, sr, 0, 7); x.fill(); x.strokeStyle = "#fff6d6"; x.lineWidth = W * .004; x.beginPath(); x.arc(sx, sy, sr * .82, 0, 7); x.stroke();
+  x.fillStyle = "#fff6d6"; x.font = `900 ${sr * .62}px ${SF}`; x.fillText("嘟嘟", sx, sy - sr * .02);
+  const h = (H - top - bot) * .42, w = h * 16 / 26, ax = b + W * .02, ay = H - bot - h - H * .005, im = cimg(id, "cheer");
+  x.imageSmoothingEnabled = false; if (im.complete && im.naturalWidth) x.drawImage(im, ax, ay, w, h); hat(x, ax, ay, w, h);
+  x.restore(); }
 function drawOv(x, W, H, t, dt) { const h = H * .2, w = h * 16 / 26, mode = S.cm || "walk";
   if (!SNOW.length) for (let i = 0; i < 40; i++) SNOW.push([Math.random(), Math.random(), .3 + Math.random() * .7]);
   x.fillStyle = "rgba(255,255,255,.85)"; SNOW.forEach(s => { s[1] = (s[1] + dt * .00004 * (1 + s[2])) % 1; x.beginPath(); x.arc(s[0] * W, s[1] * H, Math.max(1.5, W * .004 * s[2]), 0, 7); x.fill(); });
+  if (ui.cert) { certFrame(x, W, H); return; }
   if (mode === "free") drawFree(x, W, H);
   if (mode === "run") { steam(x, W, H, t); pool(x, W, H, false); }
   const soaked = [];
@@ -1793,7 +1814,7 @@ function renderAward() { const A = S.aw = S.aw || {a: 0, m: {}, v: {}}, team = D
   const wins = []; if (mx) team.filter(tm => (A.m[tm.id] || 0) === mx).forEach(tm => wins.push(["任務王", tm.id]));
   if (S.bt && Object.keys(S.bv || {}).length) tally().best.forEach(i => S.bt[i].forEach(id => wins.push(["甜點大賽冠軍", id])));
   AWV.forEach((a, i) => { if (A.v[i]) wins.push([a.replace(/（.*）/, ""), A.v[i]]); });
-  $("awf").innerHTML = ui.awf ? (wins.length ? `<div class="awc">${wins.map(([a, id]) => `<div>${av(id)}<b>${esc(P[id].name)}</b><small>${esc(a)}</small></div>`).join("")}</div>` : `<p class="hint">還沒有人得獎，上面先選。</p>`) + `<div class="row"><button class="btn w" id="awsv">存成圖片</button><button class="btn w" id="awfh">蓋起來</button></div>` : `<div class="row"><button class="btn" id="awfs">公布全部得獎者</button></div>`; }
+  $("awf").innerHTML = ui.awf ? (wins.length ? `<div class="awc">${(ui.wins = wins).map(([a, id], j) => `<div>${av(id)}<b>${esc(P[id].name)}</b><small>${esc(a)}</small><button class="awcb" data-cert="${j}">拍獎狀照</button></div>`).join("")}</div>` : `<p class="hint">還沒有人得獎，上面先選。</p>`) + `<div class="row"><button class="btn w" id="awsv">存成圖片</button><button class="btn w" id="awfh">蓋起來</button></div>` : `<div class="row"><button class="btn" id="awfs">公布全部得獎者</button></div>`; }
 
 /* christmas music (public-domain tunes, synthesized) */
 const SONGS = [
@@ -1858,9 +1879,11 @@ document.addEventListener("click", async e => {
   if (id === "awar") { S.aw.a = 0; save(); renderAward(); return; }
   if (b.dataset.ami || b.dataset.amd) { const k = b.dataset.ami || b.dataset.amd; S.aw.m[k] = Math.max(0, Math.min(3, (S.aw.m[k] || 0) + (b.dataset.ami ? 1 : -1))); save(); renderAward(); return; }
   if (b.dataset.avk) { const k = b.dataset.avk; S.aw.v[k] = S.aw.v[k] === b.dataset.avp ? null : b.dataset.avp; save(); renderAward(); return; }
+  if (b.dataset.cert) { ui.cert = ui.wins[+b.dataset.cert]; location.hash = "#cam"; return; }
+  if (id === "cxc") { ui.cert = null; renderTool(); return; }
   if (id === "awfs") { ui.awf = true; renderAward(); horn(3); boom({particleCount: 260, spread: 120}); return; }
   if (id === "awfh") { ui.awf = false; renderAward(); return; }
-  if (id === "awsv") { shot(`<div class="sc-h"><div><b>鏟子超人頒獎典禮</b><small>二子溫泉・12/27</small></div></div>` + $("awf").querySelector(".awc").outerHTML.replace(/class="awc"/, 'class="awc sc"'), "頒獎"); return; }
+  if (id === "awsv") { shot(`<div class="sc-h"><div><b>鏟子超人頒獎典禮</b><small>二子溫泉・12/27</small></div></div>` + $("awf").querySelector(".awc").outerHTML.replace(/<button[^>]*>[^<]*<\/button>/g, "").replace(/class="awc"/, 'class="awc sc"'), "頒獎"); return; }
   if (id === "tms") { S.tm = {end: Date.now() + tmLeft(), w5: S.tm && S.tm.w5}; actx(); save(); renderTimer(); return; }
   if (id === "tmp") { S.tm = {end: 0, left: tmLeft(), w5: S.tm.w5}; save(); lock(false); renderTimer(); return; }
   if (id === "tmr") { if (S.tm && S.tm.end && !confirm("確定重來？")) return; S.tm = null; save(); lock(false); renderTimer(); return; }

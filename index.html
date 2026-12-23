@@ -1750,7 +1750,7 @@ function renderVote() { const el = $("bkv"); if (!el) return;
     <div class="row"><button class="btn y" id="vshow" ${nv ? "" : "disabled"}>公布結果（${nv}/7 已投）</button></div>`; }
 /* save as image */
 async function shot(html, name) { const box = document.createElement("div"); box.className = "shotcard"; box.innerHTML = html; document.body.appendChild(box);
-  let url = ""; try { await document.fonts.ready; const cv = await html2canvas(box, {scale: 2, backgroundColor: "#f7ecf8", logging: false}); url = cv.toDataURL("image/png"); } catch (e) {} box.remove();
+  let url = ""; try { await document.fonts.ready; const cv = await html2canvas(box, {scale: 2, backgroundColor: "#f7ecf8", logging: false, ignoreElements: el => el.parentNode === document.body && el !== box}); url = cv.toDataURL("image/png"); } catch (e) {} box.remove();
   const m = document.createElement("div"); m.className = "shotm"; m.innerHTML = url ? `<div class="shotin"><img src="${url}" alt="${esc(name)}"><p>長按圖片，存到相簿</p><div class="row" style="justify-content:center"><button class="btn" id="shsh" hidden>分享／存檔</button><button class="btn w" id="shx">關閉</button></div></div>` : `<div class="shotin"><p>存不了圖片，請直接截圖。</p><div class="row" style="justify-content:center"><button class="btn w" id="shx">關閉</button></div></div>`;
   document.body.appendChild(m);
   if (url) { try { const bl = await (await fetch(url)).blob(), f = new File([bl], name + ".png", {type: "image/png"}); if (navigator.canShare && navigator.canShare({files: [f]})) { const sb = m.querySelector("#shsh"); sb.hidden = false; sb.onclick = () => navigator.share({files: [f]}).catch(() => {}); } } catch (e) {} } }
@@ -1893,7 +1893,7 @@ function renderAward() { const A = S.aw = S.aw || {a: 0, m: {}, v: {}}, team = D
   const wins = []; if (mx) team.filter(tm => (A.m[tm.id] || 0) === mx).forEach(tm => wins.push(["任務王", tm.id]));
   if (S.bt && Object.keys(S.bv || {}).length) tally().best.forEach(i => S.bt[i].forEach(id => wins.push(["甜點大賽冠軍", id])));
   AWV.forEach((a, i) => { if (A.v[i]) wins.push([a.replace(/（.*）/, ""), A.v[i]]); });
-  $("awf").innerHTML = ui.awf ? (wins.length ? `<div class="awc">${(ui.wins = wins).map(([a, id], j) => `<div>${av(id)}<b>${esc(P[id].name)}</b><small>${esc(a)}</small><button class="awcb" data-cert="${j}">拍獎狀照</button></div>`).join("")}</div>` : `<p class="hint">還沒有人得獎，上面先選。</p>`) + `<div class="row"><button class="btn w" id="awsv">存成圖片</button><button class="btn w" id="awfh">蓋起來</button></div>` : `<div class="row"><button class="btn" id="awfs">公布全部得獎者</button></div>`; }
+  $("awf").innerHTML = ui.awf ? (wins.length ? `<div class="awc">${(ui.wins = wins).map(([a, id], j) => `<div>${av(id)}<b>${esc(P[id].name)}</b><small>${esc(a)}</small><button class="awcb" data-cert="${j}">拍獎狀照</button></div>`).join("")}</div>` : `<p class="hint">還沒有人得獎，上面先選。</p>`) + `<div class="row">${wins.length ? `<button class="btn w" id="awsv">存成圖片</button>` : ""}<button class="btn w" id="awfh">蓋起來</button></div>` : `<div class="row"><button class="btn" id="awfs">公布全部得獎者</button></div>`; }
 
 /* christmas music: real public-domain / CC BY recordings */
 const MU = {piano: [["Joy to the World", "p1"], ["Silent Night", "p2"], ["Hark! The Herald Angels Sing", "p3"], ["The First Noel", "p4"], ["Angels We Have Heard on High", "p5"], ["O Come, All Ye Faithful", "p6"], ["Away in a Manger", "p7"], ["God Rest Ye Merry, Gentlemen", "p8"]],

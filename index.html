@@ -1615,7 +1615,7 @@ document.querySelector(".hero .art").addEventListener("click", shoutNext);
 sht = setTimeout(shoutNext, 1200);
 let tki = 0; setInterval(() => { const e = document.getElementById("tks"); if (!e || !SLOG.length) return; tki = (tki + 1) % SLOG.length; e.classList.remove("in"); void e.offsetWidth; e.textContent = SLOG[tki]; e.classList.add("in"); }, 4000);
 
-const BKT = ["做出一個溫泉池", "鏟子超人的早餐", "送給小天使的禮物", "看起來很鹹，其實很甜", "一口吃得出三種口感", "長得很像隊上某個人", "123 原始人吃的甜點", "聖誕老人的宵夜", "嘟嘟嘟小火車", "失敗了也要說是故意的"];
+const BKT = ["你理想中的溫泉池", "鏟子超人的早餐", "送給小天使的禮物", "看起來很鹹，其實很甜", "一口吃得出三種口感", "長得很像隊上某個人", "123 原始人吃的甜點", "聖誕老人的宵夜", "嘟嘟嘟小火車", "失敗了也要說是故意的", "登山包造型", "泡溫泉時不用手就能吃（可以用繩子串起來掛著）", "邊走邊吃，可以綁在腰上的行動糧", "看起來像河邊撿到的石頭"];
 const BKI = ["蒜頭", "肉鬆", "科學麵", "海苔", "辣椒粉", "玉米罐頭", "花生醬", "鹽巴"];
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function renderBake() {

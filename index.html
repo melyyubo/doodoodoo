@@ -346,6 +346,7 @@ body[data-v=me] .pk{margin-bottom:12px}
 .awcb{display:block;margin:8px auto 0;border:0;border-radius:99px;background:#c993d6;color:#fff;font:inherit;font-weight:900;font-size:13px;padding:8px 14px;min-height:36px;cursor:pointer}
 #bklb.flash{animation:bkf .5s ease-in-out 8 alternate}@keyframes bkf{to{box-shadow:0 0 0 6px #c993d6;transform:scale(1.02)}}
 .bkday{margin:22px 4px 8px;font-weight:900;color:#a0559f;font-size:15px;letter-spacing:.05em}
+.ngl{list-style:none;padding:0;margin:0}.ngl li{padding:12px 0;border-top:1px dashed var(--bd)}.ngl li:first-child{border-top:0}.ngh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ngh b{font-size:17px}.ngh small{color:#a0559f;font-weight:700}.ngl p{margin:4px 0 0;line-height:1.6}.ngl a{color:#a0559f;font-weight:900}.nq{font-weight:900;margin:10px 0 0;color:#5a2e6b}.nq.big{font-size:20px;line-height:1.5;min-height:1.5em;text-align:center;background:#f3e2f6;border-radius:16px;padding:14px}.ns{background:#fff6d6}
 .cfl{background:var(--card);border-radius:99px;padding:10px 20px;min-height:48px;font-weight:900}
 .awl span{font-size:15px}
 </style>
@@ -466,6 +467,24 @@ body[data-v=me] .pk{margin-bottom:12px}
 <div class="box aw"><h3>3. 甜點大賽</h3><div id="awb"></div></div>
 <div class="box aw"><h3>4. 大家選的獎</h3><p class="hint" style="margin-top:0">一起喊，點得票最多的人。</p><div id="awv"></div></div>
 <div class="box aw awf"><h3>5. 頒獎！</h3><div id="awf"></div></div>
+</section>
+<section class="view" id="v-night"><h2>晚上可以做什麼</h2><p class="lead">12/25、12/26 晚上，吃飽、洗好碗以後。</p>
+<div class="box nt ns"><h3>先講好</h3><ol class="rules">
+<li>泡完溫泉才喝，喝了就不再下去泡</li>
+<li>喝了酒不去溪邊，晚上上廁所找人一起，帶頭燈</li>
+<li>12/26 隔天要背重裝下山，那晚喝少一點</li>
+<li>不想喝的人，「喝一口」換成喝水、吃一口怪食材或做 10 下深蹲，不用解釋</li>
+<li>旁邊放一壺水，喝一杯酒就配一杯水</li></ol></div>
+<div class="box nt"><h3>喝酒遊戲</h3><p class="hint" style="margin-top:0">輸了都是「喝一口」，可以換成上面的替代懲罰。</p><ul class="ngl"><li><div class="ngh"><b>123 原始人</b><small>不用道具</small></div><p>整晚有效。有人突然喊「123」，最後一個放下手機、雙手舉高的人喝一口。</p></li><li><div class="ngh"><b>嘟嘟嘟數數</b><small>不用道具</small></div><p>輪流從 1 開始數。數到有 3 或 3 的倍數要喊「嘟」不能說數字。喊錯或停太久的人喝。</p></li><li><div class="ngh"><b>誰最可能</b><small>不用道具</small></div><p>按下面「抽一題」，主持人唸題目，數到三大家同時指一個人。被指最多的人喝，指到自己的也喝。</p></li><li><div class="ngh"><b>我從來沒有</b><small>不用道具</small></div><p>按下面「抽一題」，題目裡的事你做過就喝一口。每個人也可以自己出一題。</p></li><li><div class="ngh"><b>鐵律抓包</b><small>整晚有效</small></div><p>整晚違反任何一條鐵律被抓到，例如吃完沒說「我來洗」、喊嘟嘟嘟沒上車，就喝一口。</p></li><li><div class="ngh"><b>國王遊戲</b><small>一副撲克牌</small></div><p>每人抽一張，抽到 K 的是國王。國王指定兩個數字做一件事，例如「3 號和 7 號乾杯」「5 號學鏟子超人挖池」。</p></li><li><div class="ngh"><b>心臟病</b><small>一副撲克牌</small></div><p>牌平分，輪流翻一張放中間，同時喊 A、2、3…K。翻出的牌跟喊的數字一樣，大家拍牌堆，最後拍的人收走中間的牌。最後牌最多的人喝。</p></li><li><div class="ngh"><b>吹牛</b><small>一副撲克牌</small></div><p>每人 5 張蓋著，輪流喊「中間有幾張幾」，數量只能越喊越多。不信就喊「抓」，開牌看誰說謊，輸的人喝。</p></li></ul>
+<div class="row"><button class="btn y" id="ngr">隨便挑一個遊戲</button></div><p class="nq" id="ngo"></p></div>
+<div class="box nt"><h3>抽題目</h3><div class="row"><button class="btn" data-nq="who">誰最可能</button><button class="btn" data-nq="nev">我從來沒有</button></div><p class="nq big" id="nqo">按上面抽一題</p></div>
+<div class="box nt"><h3>不喝酒也很好玩</h3><ul class="ngl">
+<li><div class="ngh"><b>關燈看星星</b><small>5 分鐘</small></div><p>大家一起關掉頭燈和手機，安靜躺 5 分鐘。眼睛習慣以後星星會變超多。</p></li>
+<li><div class="ngh"><b>夜間拍照任務</b><small>手機</small></div><p>打開<a href="#cam">鏟子超人相機</a>抽拍照任務，用「夜晚提亮」濾鏡拍。</p></li>
+<li><div class="ngh"><b>烤棉花糖</b><small>烤肉剩的火</small></div><p>比賽誰烤得最均勻，烤焦的人要表演一個鏟子超人的動作。</p></li>
+<li><div class="ngh"><b>山上故事接龍</b><small>不用道具</small></div><p>一人一句接一個山上的故事，每句都要用到「鏟子」「溫泉」或「嘟嘟嘟」其中一個。</p></li>
+<li><div class="ngh"><b>偷偷做小天使任務</b><small>整晚</small></div><p>晚上最好下手。看一下<a href="#me">我的祕密任務</a>，別被抓到。</p></li>
+<li><div class="ngh"><b>夜泡溫泉</b><small>沒喝酒的人</small></div><p>兩人以上一起去，帶頭燈，泡完馬上擦乾穿暖。</p></li></ul></div>
 </section>
 <section class="view" id="v-team"><h2>全隊</h2><p class="lead">誰做什麼、帶什麼。</p>
 <div class="pcs" id="tt"></div>
@@ -1583,7 +1602,7 @@ function renderHome() {
   const sl = shopAll().filter(x => !S.b[x[0]]).length;
   $("home").innerHTML = cd + nowCard() + cta
     + `<a class="cta plain" href="#shop">${IC.cart}<span><b>全聯要買什麼</b><small>${sl ? `還有 ${sl} 樣` : "都買好了 ✓"}</small></span><i>→</i></a>`
-    + `<div class="tiles"><a href="#recipes">${IC.pan}<b>食譜</b><small>10 道菜怎麼做</small></a><a href="#team">${IC.team}<b>全隊</b><small>誰做什麼、帶什麼</small></a><a href="#water">${IC.drop}<b>溪況與天氣</b><small>影片、降雨</small></a><a href="#bake">${IC.star}<b>甜點盲盒賽</b><small>12/25 全聯抽籤・12/26 晚上比</small></a><a href="#cam">${IC.phone}<b>鏟子超人相機</b><small>小人跑進溫泉・拍照任務</small></a><a href="#award">${IC.spark}<b>12/27 頒獎</b><small>小天使公開・任務王</small></a></div>`
+    + `<div class="tiles"><a href="#recipes">${IC.pan}<b>食譜</b><small>10 道菜怎麼做</small></a><a href="#team">${IC.team}<b>全隊</b><small>誰做什麼、帶什麼</small></a><a href="#water">${IC.drop}<b>溪況與天氣</b><small>影片、降雨</small></a><a href="#bake">${IC.star}<b>甜點盲盒賽</b><small>12/25 全聯抽籤・12/26 晚上比</small></a><a href="#cam">${IC.phone}<b>鏟子超人相機</b><small>小人跑進溫泉・拍照任務</small></a><a href="#award">${IC.spark}<b>12/27 頒獎</b><small>小天使公開・任務王</small></a><a href="#night">${IC.snow}<b>晚上可以做什麼</b><small>喝酒遊戲・看星星</small></a></div>`
 
     + `<details class="help"><summary>${IC.phone}山裡沒訊號，進山前必做</summary><p>這頁開過一次就能離線看。12/25 中午入山前：</p><p>1. 有網路時打開這頁，點過「我的」。<br>2. 開飛航模式，再打開一次，確認看得到。<br>3. 把離線版 PDF 存到手機當備用。</p></details>`;
 }
@@ -1685,6 +1704,10 @@ let pci = null, pcEnd = 0;
 function renderPitch() { const b = $("pcb"); if (!b) return; b.innerHTML = pcEnd ? `<button class="btn w" id="pcs0">停</button>` : [0, 1, 2].map(i => `<button class="btn" data-pc="${i}">第 ${i + 1} 隊開始</button>`).join(""); }
 function pcTick() { const L = Math.max(0, pcEnd - Date.now()), s = Math.ceil(L / 1000), el = $("pcd"); if (el) { el.textContent = "00:" + String(s).padStart(2, "0"); el.classList.toggle("warn", L > 0 && s <= 5); el.classList.toggle("end", L === 0); }
   if (L === 0) { clearInterval(pci); pcEnd = 0; horn(2); renderPitch(); } }
+
+/* night games */
+const NG = ["123 原始人", "嘟嘟嘟數數", "誰最可能", "我從來沒有", "鐵律抓包", "國王遊戲", "心臟病", "吹牛"], NQ = {who: ["誰最可能在山上迷路", "誰最可能第一個喊累", "誰最可能偷吃行動糧", "誰最可能泡溫泉泡到睡著", "誰最可能半夜不敢一個人去上廁所", "誰最可能忘記帶東西", "誰最可能把鏟子弄丟", "誰最可能在溫泉裡唱歌", "誰最可能明年還要再來", "誰最可能被小天使發現", "誰最可能把甜點做失敗", "誰最可能第一個睡著"], nev: ["我從來沒有泡過野溪溫泉", "我從來沒有在山上迷路過", "我從來沒有睡過帳篷", "我從來沒有偷吃別人的零食", "我從來沒有爬山爬到想哭", "我從來沒有在野外上廁所", "我從來沒有半夜被蟲嚇醒", "我從來沒有兩天沒洗澡", "我從來沒有把東西忘在山上", "我從來沒有爬山穿錯鞋", "我從來沒有在山上看過星星", "我從來沒有假裝自己不累"]};
+let nqLast = {};
 function renderTimer() { const run = S.tm && S.tm.end, L = tmLeft();
   $("tmb").innerHTML = run ? `<button class="btn y" id="tmp">暫停</button><button class="btn w" id="tmr">重來</button>` : L === TM ? `<button class="btn" id="tms">開始 30 分鐘</button>` : L === 0 ? `<button class="btn w" id="tmr">重來</button>` : `<button class="btn" id="tms">繼續</button><button class="btn w" id="tmr">重來</button>`;
   $("tmh").textContent = run ? "計時中螢幕不會自己關掉" : L === 0 ? "時間到！放下鍋鏟！" : "按開始，一起倒數";
@@ -1882,7 +1905,7 @@ function route() {
   if (/^r(\d\d|P\d)$/.test(v)) { open = v; v = "recipes"; }
   if (v === "menu") v = "trip";
   if (v === "water") { ui.day = "water"; renderTrip(); v = "trip"; }
-  if (!["home", "trip", "me", "recipes", "team", "bake", "shop", "cam", "award"].includes(v)) v = "home";
+  if (!["home", "trip", "me", "recipes", "team", "bake", "shop", "cam", "award", "night"].includes(v)) v = "home";
   document.body.dataset.v = v; if (!open) { scrollTo(0, 0); requestAnimationFrame(() => scrollTo(0, 0)); setTimeout(() => scrollTo(0, 0), 60); } if (v === "home") renderHome(); if (v === "bake") { renderBake(); renderTimer(); renderVote(); } else clearInterval(tmi); if (v === "cam") { renderCam(); camStart(); } else camStop(); if (v === "award") renderAward(); if (v === "shop") renderShop();
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   const nv = v === "recipes" ? "trip" : (v === "team" || v === "bake" || v === "shop") ? "home" : v; document.querySelectorAll("nav a").forEach(a => a.getAttribute("href") === "#" + nv ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -1912,6 +1935,8 @@ document.addEventListener("click", async e => {
   if (id === "bxr") { S.bx = {}; save(); renderCards(); return; }
   if (b.dataset.pc) { pcEnd = Date.now() + 30000; clearInterval(pci); pci = setInterval(pcTick, 200); pcTick(); renderPitch(); beep(1); return; }
   if (id === "pcs0") { clearInterval(pci); pcEnd = 0; $("pcd").textContent = "00:30"; $("pcd").className = "tm"; renderPitch(); return; }
+  if (b.dataset.nq) { const a = NQ[b.dataset.nq]; let k; do { k = rnd(a.length); } while (k === nqLast[b.dataset.nq] && a.length > 1); nqLast[b.dataset.nq] = k; $("nqo").textContent = a[k] + (b.dataset.nq === "who" ? "？" : ""); beep(1); return; }
+  if (id === "ngr") { $("ngo").textContent = "玩這個：" + NG[rnd(NG.length)]; drum(); return; }
   if (b.dataset.cm) { S.cm = b.dataset.cm; ui.csel = null; save(); camActors(); renderCam(); return; }
   if (b.dataset.cf) { S.cf = b.dataset.cf; save(); renderCam(); return; }
   if (b.dataset.cw) { S.cx = S.cx || {}; S.cx[b.dataset.cw] = !S.cx[b.dataset.cw]; if (D.team.every(tm => S.cx[tm.id])) S.cx[b.dataset.cw] = false; save(); camActors(); renderCam(); return; }

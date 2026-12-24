@@ -353,6 +353,22 @@ body[data-v=me] .pk{margin-bottom:12px}
 .bkh{display:block;margin-top:6px;font-size:13px;line-height:1.55;color:#6b5a72;font-weight:700}.bkidea{margin:0 0 10px;padding:14px;border-radius:16px;background:#f3e2f6;font-weight:900;color:#5a2e6b;line-height:1.6;min-height:1.6em}.bkall{margin-top:10px}.bkall summary{cursor:pointer;font-weight:900;color:#a0559f;min-height:44px;display:flex;align-items:center}.bkall ul{margin:6px 0 0;padding-left:1.2em;line-height:1.75}
 .cfl{background:var(--card);border-radius:99px;padding:10px 20px;min-height:48px;font-weight:900}
 .awl span{font-size:15px}
+/* 闖關 */
+.lvd{font-weight:900;margin:16px 0 6px;color:#a0559f}.lv{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lv li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--soft)}.lv li p{margin:2px 0 0;font-size:15px;line-height:1.5}.lv li.won{background:#e6f2b8}.lv li.bs{background:#ead7f3}.lv li.bs.won{background:#e6f2b8}
+.lvn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#fff;color:#33400f}.lv li.won .lvn{background:#b8d43c}
+.lvb{min-width:64px;min-height:44px;border-radius:99px;border:2px solid #b8d43c;background:#fff;color:#33400f;font-weight:900;font-size:15px;cursor:pointer}.lvb[aria-pressed=true]{background:#b8d43c}.lvb:disabled{opacity:.45;cursor:default}
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.eg>*{border:0;background:var(--soft);color:var(--ink);border-radius:16px;padding:10px 6px;text-align:center;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}.eg button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}.eg button:active .av{transform:translateY(2px)}
+.eg .av{width:48px;height:78px;margin-bottom:4px}.eg b{font-size:15px;line-height:1.3}.eg small{font-size:13px;line-height:1.35;color:var(--mute);font-weight:700}.eg .lk .av{filter:brightness(0);opacity:.28}
+.av[data-w]{touch-action:manipulation}
+.dgp{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dgp button{border:2px solid transparent;background:none;border-radius:12px;padding:4px 0;min-height:44px;cursor:pointer;color:var(--ink)}.dgp button[aria-pressed=true]{border-color:#b8d43c;background:#fff}.dgp .av{width:28px;height:46px}.dgp small{display:block;font-size:12px;font-weight:700}
+.dgs{text-align:center;margin-top:12px}.dgw{position:relative;height:110px;border-radius:14px 14px 50% 50%/14px 14px 34% 34%;background:#a97f5b;overflow:hidden;max-width:300px;margin:0 auto}.dgw i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#c4eef0,#6fc6cf);transition:height .12s}.dgs .tm{margin:6px 0 0}
+#dgb{touch-action:manipulation;-webkit-user-select:none;user-select:none}#dgb.dig{min-height:120px;font-size:34px;border-radius:26px}
+.dgr{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:4px}.dgr li{display:flex;align-items:center;gap:8px}.dgr .av{width:20px;height:32px}.dgr span{margin-left:auto;font-weight:900}
+#qtoast{position:fixed;left:16px;right:16px;bottom:96px;max-width:420px;margin:0 auto;z-index:60;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:20px;background:#33400f;color:#fff8dc;box-shadow:0 10px 30px rgba(40,20,50,.35);opacity:0;transform:translateY(20px);pointer-events:none;transition:.25s}#qtoast.on{opacity:1;transform:none}#qtoast .av{width:40px;height:65px}#qtoast p{margin:0;font-weight:700}#qtoast b{display:block;font-size:18px}
+@media(prefers-reduced-motion:reduce){#qtoast,.dgw i{transition:none}}
+.qst{display:grid;gap:14px}
+.eg b,.eg small{text-wrap:balance}#quest .hint+.eg,#quest .hint+.dgp{margin-top:12px}.dgs .tm{font-size:46px;font-weight:900;line-height:1.1}
 </style>
 </head>
 <body>
@@ -474,6 +490,7 @@ body[data-v=me] .pk{margin-bottom:12px}
 <div class="box aw"><h3>4. 大家選的獎</h3><p class="hint" style="margin-top:0">一起喊，點得票最多的人。</p><div id="awv"></div></div>
 <div class="box aw awf"><h3>5. 頒獎！</h3><div id="awf"></div></div>
 </section>
+<section class="view" id="v-quest"><h2>鏟子超人闖關</h2><p class="lead">三天 10 關，過關會有新角色跑進相機。</p><div id="quest" class="qst"></div></section>
 <section class="view" id="v-night"><h2>晚上可以做什麼</h2><p class="lead">12/25、12/26 晚上，吃飽、洗好碗以後。</p>
 <div class="box nt ns"><h3>先講好</h3><ol class="rules">
 <li>泡完溫泉才喝，喝了就不再下去泡</li>
@@ -1419,6 +1436,7 @@ body[data-v=me] .pk{margin-bottom:12px}
 {
 // Pixel avatar: 16x24 grid from a look object. Returns SVG string.
 function sprite(L, px = 1) {
+  if (L.raw) return rawArt(L);
   const C = {K: "#1b1530", S: L.skin || "#f6d3b3", s: L.skin2 || "#e8b894", H: L.hair || "#2a1d2e", h: L.hair2 || "#4a3550",
     E: "#1b1530", B: "#f29a9a", M: "#c8372d", T: L.top || "#3f9b8f", t: L.top2 || "#e9f5f1", P: L.pants || "#2b2f4a",
     O: L.shoe || "#f4f4f4", R: "#c8372d", r: "#8f241d", G: "#2f7d4a", W: "#ffffff", Y: "#fde36e", A: L.acc || "#555b6e", a: L.acc2 || "#9aa0b5", L: "#cfe8f5"};
@@ -1511,6 +1529,7 @@ function sprite(L, px = 1) {
     for (let x = 8; x <= 14; x++) over.push([-2, x, st(x)]); for (let x = 6; x <= 15; x++) over.push([-1, x, st(x)]);
     for (let x = 5; x <= 15; x++) over.push([0, x, st(x)]); for (const x of [5, 8, 11, 14]) over.push([1, x, "U1"]); }
   if (L.logo) { for (const [y, x] of [[13, 7], [13, 8], [14, 7], [14, 8]]) if (g[y][x] === "T") g[y][x] = "W"; }
+  eggArt(L, g, set, C, over);
   if (L.pose === "cheer" || L.pose === "lie") { const sl = g[13][1] === "K" ? "T" : g[13][1]; for (let y = 13; y <= 16; y++) { for (const x of [0, 1, 14, 15]) g[y][x] = "."; g[y][2] = g[y][2] === "." ? "K" : g[y][2]; g[y][13] = g[y][13] === "." ? "K" : g[y][13]; if (g[y][2] !== "K") g[y][2] = "K"; if (g[y][13] !== "K") g[y][13] = "K"; }
     for (let y = 6; y <= 12; y++) { g[y][0] = "K"; g[y][1] = y < 8 ? "S" : sl; g[y][14] = y < 8 ? "S" : sl; g[y][15] = "K"; } g[5][0] = "."; g[5][1] = "K"; g[5][14] = "K"; g[5][15] = "."; }
   if (L.pose === "sit" || L.pose === "lie") { const X = L.tights ? "J" : L.shorts === false ? "P" : "S";
@@ -1531,12 +1550,98 @@ const AV = {};
 const skins = id => { const t = P[id]; return [[t.base, t.look]].concat((t.alts || []).filter(a => !a[2] || (S.u && S.u[id])).map(a => [a[0], a[1]])); };
 const mkAV = () => D.team.forEach(t => { const k = skins(t.id), i = (+S.k[t.id] || 0) % k.length; AV[t.id] = sprite(k[i][1]); });
 const fillAV = () => { document.querySelectorAll("[data-av]").forEach(e => e.innerHTML = AV[e.dataset.av] || ""); const g = document.getElementById("pav"); if (g) g.innerHTML = D.team.map((t, i) => { const a = AV[t.id]; const ys = [...a.matchAll(/<rect x="(\d+)" y="(-?\d+)"/g)].filter(m => +m[1] >= 3 && +m[1] <= 12).map(m => +m[2]); const top = Math.min(...ys); const R = (x, y, w, c) => `<rect x="${x}" y="${y}" width="${w}" height="1" fill="${c}"/>`; const hat = R(3, top, 10, "#fff") + R(4, top - 1, 8, "#e0465f") + R(5, top - 2, 6, "#e0465f") + R(7, top - 3, 4, "#e0465f") + R(10, top - 4, 2, "#e0465f") + R(12, top - 4, 2, "#fff") + R(12, top - 5, 2, "#fff"); return a.replace("<svg ", `<svg overflow="visible" x="${78 + i * 36}" y="${163 + (i % 2) * 5}" width="26" height="42" `).replace("</svg>", hat + "</svg>"); }).join(""); };
-const av = (id, c = "") => !AV[id] ? "" : `<span class="av ${c}">${AV[id]}</span>`;
+const av = (id, c = "") => !AV[id] ? "" : `<span class="av ${c}" data-w="${id}">${AV[id]}</span>`;
 const ID = Object.fromEntries(D.team.map(t => [t.name, t.id]));
 const KEY = "erzishan-xmas-v2";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const P = Object.fromEntries(D.team.map(t => [t.id, t]));
+/* ===== 闖關、隱藏造型、神祕嘉賓 ===== */
+const EGG = {
+  sim: ["點名版", "坐好，點名了。七個都在。", {hairLen: "crop", hair: "#1b1530", glasses: true, skin: "#e6b48e", noScarf: true, top: "#ffffff", top2: "#e3e6ee", pants: "#39405e", shorts: false, shoe: "#1b1530", tall: 2, square: true, tie: "#c8372d", book: "#2f7d4a"}],
+  yujie: ["拼圖版", "第七片找到了，全隊拼完。", {hairLen: "bob", hair: "#2a1c18", hair2: "#4a3328", shades: true, part: "side", noScarf: true, top: "#ffd166", pants: "#3c3c42", shorts: false, shoe: "#ffffff", puzzle: true}],
+  jiahong: ["卡其制服版", "老師好，學長回來了。", {hairLen: "crop", hair: "#1b1530", glasses: true, skin: "#d9a47c", noScarf: true, top: "#cdb57f", top2: "#b89f68", pants: "#b89f68", shorts: false, shoe: "#1b1530", tall: 2, square: true, logo: true, bag: "#4c5b35"}],
+  mia: ["房東版", "鳥窩今晚客滿，鞋子請排好。", {skin: "#dca57c", hair: "#1b1530", part: "middle", ponytail: true, noScarf: true, top: "#d06a4c", pants: "#3f5f8a", shorts: false, shoe: "#7a4a2a", tall: 1, apron: "#fbeecb", keys: "#e8c547"}],
+  lu: ["魔法帽版", "提拉米蘇，變大。", {skin: "#e8b58e", hair: "#1b1530", hairLen: "mid", noScarf: true, top: "#6b4fa0", top2: "#8d6fc4", pants: "#4a3576", shorts: false, shoe: "#e8c547", wiz: "#5a3f95", nh: true}],
+  yubao: ["紅鳥版", "瞄準營地，發射。", {hair: "#d8323c", hair2: "#ef5a63", skin: "#f9e0cf", noScarf: true, noBlush: true, top: "#d8323c", pants: "#b5242e", shorts: false, shoe: "#f5a623", bird: true, nh: true}],
+  zhang: ["公車司機版", "嘟嘟嘟，要關門了。", {hairLen: "crop", grin: true, noBlush: true, hair: "#1b1530", hair2: "#3a2a2a", skin: "#d6a07a", noScarf: true, top: "#bcd3ee", pants: "#26304f", shorts: false, shoe: "#1b1530", tall: 1, square: true, cap: true, acc: "#2b4fd8", acc2: "#1b2f80", wheel: true, nh: true}]
+};
+function eggArt(L, g, set, C, over) {
+  const T = (y, x) => "TtRr".includes(g[y][x]);
+  if (L.tie) { C.Ti = L.tie; for (let y = 12; y <= 15; y++) set(y, 7, "Ti"); set(12, 8, "Ti"); }
+  if (L.book) { C.Bk = L.book; for (let y = 13; y <= 16; y++) for (let x = 9; x <= 12; x++) set(y, x, x === 9 ? "K" : "Bk"); set(14, 11, "W"); set(15, 11, "W"); }
+  if (L.puzzle) { C.Z1 = "#ff8fa3"; C.Z2 = "#ffd166"; C.Z3 = "#6fd3a7"; C.Z4 = "#7db8ff";
+    for (let y = 12; y <= 16; y++) for (let x = 1; x <= 14; x++) if (T(y, x)) set(y, x, y < 14 ? (x < 8 ? "Z1" : "Z2") : (x < 8 ? "Z3" : "Z4"));
+    set(14, 5, "Z1"); set(13, 10, "Z4"); set(13, 8, "Z1"); set(15, 7, "Z4"); }
+  if (L.apron) { C.Ap = L.apron; for (let y = 12; y <= 18; y++) for (let x = y < 14 ? 6 : 5; x <= (y < 14 ? 9 : 10); x++) if (g[y][x] !== ".") set(y, x, "Ap"); set(15, 7, "K"); set(15, 8, "K"); }
+  if (L.keys) { C.Ky = L.keys; for (const [y, x] of [[17, 0], [17, 2], [18, 0], [18, 1], [18, 2], [19, 1], [20, 1], [21, 1], [20, 2]]) set(y, x, "Ky"); }
+  if (L.wiz) { C.Wz = L.wiz; C.Wy = "#fde36e"; for (const [y, a, b] of [[0, 6, 10], [1, 5, 10], [2, 4, 11]]) { for (let x = 3; x <= 12; x++) set(y, x, "."); for (let x = a; x <= b; x++) set(y, x, x === a || x === b ? "K" : "Wz"); }
+    for (let x = 4; x <= 11; x++) set(2, x, "Wy"); for (let x = 1; x <= 14; x++) set(3, x, x === 1 || x === 14 ? "K" : "Wz"); set(1, 7, "Wy");
+    over.push([-1, 7, "K"], [-1, 8, "Wz"], [-1, 9, "Wz"], [-1, 10, "K"], [-2, 9, "K"], [-2, 10, "K"], [-2, 11, "K"]); C.X2 = "#5a3a22"; for (let y = 9; y <= 17; y++) set(y, 15, "X2"); for (const [y, x] of [[7, 15], [8, 14], [8, 15]]) set(y, x, "Wy"); set(15, 14, "S"); }
+  if (L.bird) { C.Bo = "#f5a623"; C.Bb = "#fbeecb"; for (const [y, x] of [[4, 4], [5, 5], [5, 6], [4, 11], [5, 10], [5, 9]]) set(y, x, "K"); for (const [y, x] of [[7, 7], [7, 8], [8, 6], [8, 7], [8, 8], [8, 9], [9, 7], [9, 8]]) set(y, x, "Bo");
+    for (let y = 14; y <= 16; y++) for (let x = 5; x <= 10; x++) set(y, x, "Bb"); over.push([-1, 7, "H"], [-1, 8, "H"], [-2, 8, "H"], [-2, 9, "h"], [-1, 6, "K"], [-1, 9, "K"]); }
+  if (L.wheel) { for (const [y, x] of [[13, 6], [13, 7], [13, 8], [13, 9], [14, 5], [14, 10], [15, 5], [15, 7], [15, 8], [15, 10], [16, 6], [16, 7], [16, 8], [16, 9]]) set(y, x, "K"); set(14, 4, "S"); set(14, 11, "S"); }
+  if (L.mask) { C.Mk = L.mask; for (let x = 3; x <= 12; x++) if (g[6][x] !== "E" && g[6][x] !== "K") set(6, x, "Mk"); for (const x of [5, 6, 9, 10]) set(5, x, "Mk"); set(6, 6, "W"); set(6, 9, "W"); }
+  if (L.cape) { C.Cp = L.cape; C.Cq = "#8f241d"; for (let y = 11; y <= 20; y++) for (const x of [0, 1, 2, 3, 12, 13, 14]) if (g[y][x] === ".") set(y, x, y === 20 || x === 0 ? "Cq" : "Cp"); C.X3 = "#fde36e"; for (const [y, x] of [[13, 7], [13, 8], [14, 7], [14, 8], [15, 7]]) set(y, x, "Y"); }
+}
+const rawArt = L => { const n = L.raw.length; let o = ""; L.raw.forEach((r, y) => { for (let x = 0; x < 16;) { const c = r[x]; let w = 1; while (r[x + w] === c) w++; if (c !== ".") o += `<rect x="${x}" y="${y + 26 - n}" width="${w}" height="1" fill="${L.pal[c]}"/>`; x += w; } });
+  return `<svg viewBox="0 0 16 26" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`; };
+const GUEST = [
+  {id: "g_ginger", name: "薑餅人", need: "過完 12/25 的 3 關", look: {nh: false, pal: {K: "#3a2010", D: "#b9743a", W: "#fff8ea", R: "#c8372d", G: "#2f7d4a"}, raw: [".....KKKKKK.....", "...KKDDDDDDKK...", "..KDDDDDDDDDDK..", "..KDWWDDDDWWDK..", "..KDDKDDDDKDDK..", "..KDDKDDDDKDDK..", "..KDWDDDDDDWDK..", "..KDDWWWWWWDDK..", "...KDDDDDDDDK...", "....KKRRRRKK....", ".KKKKDRRRRDKKKK.", "KDWDDDDRRDDDDWDK", "KDWDDDDDDDDDDWDK", "KDWDDDDGGDDDDWDK", ".KKKKDDDDDDKKKK.", "....KDDGGDDK....", "....KDDDDDDK....", "...KDDDDDDDDK...", "...KDDDKKDDDK...", "..KDDDK..KDDDK..", "..KWWWK..KWWWK..", "..KDDDK..KDDDK..", "...KKK....KKK..."]}},
+  {id: "g_monkey", name: "溫泉猴", need: "過完 12/26 的 3 關", look: {nh: true, pal: {K: "#2b2018", W: "#ffffff", w: "#cfe3f2", F: "#a08a72", f: "#d2c0a6", R: "#e58a7d", r: "#b85a50"}, raw: ["....KKKKKKKK....", "...KWWWWWWWWK...", "..KKwwwwwwwwKK..", "..KFFFFFFFFFFK..", ".KFFFRRFFRRFFFK.", ".KFFRRRRRRRRFFK.", ".KFFRKRRRRKRFFK.", ".KFFRRRrrRRRFFK.", "..KFRRRRRRRRFK..", "..KFFRrrrrRFFK..", "...KFFRRRRFFK...", "....KKKKKKKK....", "..KKFFFFFFFFKK..", ".KFFFffffffFFFK.", "KFFKFffffffFKFFK", "KFFKFffffffFKFFK", "KRRKFffffffFKRRK", ".KKKFffffffFKKK.", "...KFFFFFFFFK...", "...KFFFKKFFFK...", "...KFFK..KFFK...", "..KRRRK..KRRRK..", "..KKKKK..KKKKK.."]}},
+  {id: "g_bear", name: "小黑熊", need: "過完 12/27 的 3 關", look: {nh: false, pal: {K: "#0f0e16", B: "#34323f", W: "#fff6d6", n: "#b98a62", N: "#0f0e16", E: "#ffffff"}, raw: ["..KKK......KKK..", ".KBBBKKKKKKBBBK.", ".KBBBBBBBBBBBBK.", "..KBBBBBBBBBBK..", "..KBBBBBBBBBBK..", "..KBBEBBBBEBBK..", "..KBBBBnnBBBBK..", "..KBBBnNNnBBBK..", "..KBBBnnnnBBBK..", "...KBBBBBBBBK...", "...KKBBBBBBKK...", "..KBBBBBBBBBBK..", ".KBBWBBBBBBWBBK.", "KBBBWWBBBBWWBBBK", "KBBBBWWBBWWBBBBK", "KBBKBBWWWWBBKBBK", "KBBKBBBWWBBBKBBK", ".KK.KBBBBBBK.KK.", "...KBBBBBBBBK...", "...KBBBKKBBBK...", "...KBBK..KBBK...", "..KBBBK..KBBBK..", "..KKKKK..KKKKK.."]}},
+  {id: "g_boss", name: "不想回家怪", need: "打倒第 10 關的魔王", look: {nh: true, pal: {K: "#2a1838", P: "#b48ad8", p: "#e0c8f2", T: "#7ed0ee", M: "#c8372d", S: "#e0702e", s: "#f6b26b"}, raw: ["......KKKK......", "....KKPPPPKK....", "...KPPPPPPPPK...", "..KPPpPPPPPPPK..", "..KPpPPPPPPPPK..", ".KPPPKPPPPKPPPK.", ".KPPKPPPPPPKPPK.", ".KPPKKPPPPKKPPK.", ".KPPTPPPPPPTPPK.", ".KPPTPPKKPPTPPK.", ".KPPPPKMMKPPPPK.", ".KPPPPPKKPPPPPK.", "KPPPPPPPPPPPPPPK", "KPPKPPPPPPPPKPPK", "KPPKPPPPPPPPKPPK", ".KKPPPPPPPPPPKK.", "..KKKKKKKKKKKK..", ".KSSSSSSSSSSSSK.", ".KSsSsSsSsSsSsK.", ".KSSSSSSSSSSSSK.", ".KSsSsSsSsSsSsK.", "..KSSSSSSSSSSK..", "...KKKKKKKKKK..."]}},
+  {id: "g_hero", name: "鏟子超人本尊", need: "找到 7 個隱藏造型", look: {hairLen: "crop", hair: "#1b1530", skin: "#f1c9a2", noScarf: true, noBlush: true, grin: true, top: "#2b4fd8", pants: "#c8372d", shorts: false, tights: "#2b4fd8", shoe: "#fde36e", tall: 1, square: true, shovel: true, cape: "#c8372d", mask: "#1b1530"}}
+];
+D.team.forEach(t => { const e = EGG[t.id]; if (e) t.alts = (t.alts || []).concat([[e[0], e[2], true]]); });
+GUEST.forEach(x => { P[x.id] = {id: x.id, name: x.name, base: x.name, look: x.look, guest: true}; });
+const lookOf = id => { const k = skins(id); return k[(+S.k[id] || 0) % k.length][1]; };
+const LV = [
+  ["12/25", "全員到齊", "在林榮新光站，七個人把手疊在一起，喊「嘟嘟嘟，上車」，拍一張。"],
+  ["12/25", "禁語挑戰", "走到二子溫泉的路上，說出「還有多久」的人，要講一件隊友今天的好事。"],
+  ["12/25", "七人提拉米蘇", "每個人都動手做一個步驟，才能拿去冰。"],
+  ["12/26", "起床樂隊", "用鍋子和湯匙打節奏，叫醒最後一個起床的人。"],
+  ["12/26", "石頭朋友", "每人找一顆石頭，介紹它的名字和個性，介紹完放回原位。"],
+  ["12/26", "閉眼兩分鐘", "泡溫泉時一起閉眼兩分鐘，結束後每人說一個剛剛聽到的聲音。"],
+  ["12/27", "先謝謝再猜", "猜小天使以前，每人先說一件這三天想謝謝的事。"],
+  ["12/27", "營地消失術", "收完營地，七個人排一排走一遍，找出最後一個垃圾。"],
+  ["12/27", "同一張照片", "用第 1 關的姿勢和位置，再拍一張。"],
+  ["12/27", "魔王：不想回家怪", "回花蓮的火車上，七個人一起選出三天的前三名回憶。選完就打倒牠。"]
+];
+const lvOn = i => !!(S.q && S.q[i]);
+const gOpen = id => id === "g_hero" ? D.team.every(t => S.u[t.id]) : id === "g_boss" ? lvOn(9) : [0, 1, 2].every(j => lvOn({g_ginger: 0, g_monkey: 3, g_bear: 6}[id] + j));
+const gNow = () => GUEST.filter(x => gOpen(x.id)).map(x => x.id);
+const camIds = () => D.team.map(t => t.id).filter(id => !(S.cx || {})[id]).concat(gNow().filter(id => (S.gx || {})[id]));
+const gSpot = id => { const j = GUEST.findIndex(x => x.id === id); return {x: (j + .5) / GUEST.length, y: .74}; };
+const mkG = () => GUEST.forEach(x => { AV[x.id] = sprite(x.look); });
+let dg = null, dgt = 0, eggN = 0, eggW = "";
+function toast(id, a, b) { let el = $("qtoast"); if (!el) { el = document.createElement("div"); el.id = "qtoast"; el.setAttribute("role", "status"); document.body.appendChild(el); } el.innerHTML = av(id) + `<p><b>${esc(a)}</b>${esc(b)}</p>`; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 4200); }
+function gCheck(was) { const n = gNow().find(id => !was.includes(id)); if (!n) return false; S.gx = S.gx || {}; S.gx[n] = true; save(); toast(n, "新角色：" + P[n].name, "打開相機就能找他入鏡"); horn(2); boom({particleCount: 180, spread: 100}); return true; }
+function eggOpen(id) { if (!EGG[id] || S.u[id]) return false; const was = gNow(); S.u[id] = true; S.k[id] = skins(id).length - 1; save(); mkAV(); fillAV(); renderTrip(); renderTeam(); if (!dg && document.body.dataset.v === "quest") renderQuest();
+  toast(id, P[id].name + "・" + EGG[id][0], EGG[id][1]); boom({particleCount: 110}); setTimeout(() => gCheck(was), 4300); return true; }
+function eggTap(id) { eggN = eggW === id ? eggN + 1 : 1; eggW = id; if (eggN < 5) return false; eggN = 0; return eggOpen(id); }
+function renderQuest() { const el = $("quest"); if (!el) return; const n = LV.filter((_, i) => lvOn(i)).length, eg = D.team.filter(t => S.u[t.id]).length, B = S.dg || {}, rk = D.team.filter(t => B[t.id]).sort((a, b) => B[b.id] - B[a.id]);
+  el.innerHTML = `<div class="box"><h3>過關地圖<small>${n} / ${LV.length}</small></h3><div class="bar" role="progressbar" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${LV.length}" aria-label="過關進度"><i style="width:${n / LV.length * 100}%"></i></div>
+    ${["12/25", "12/26", "12/27"].map(d => `<p class="lvd">${d}</p><ol class="lv">${LV.map((l, i) => l[0] !== d ? "" : `<li class="${lvOn(i) ? "won" : ""}${i === 9 ? " bs" : ""}"><span class="lvn" aria-hidden="true">${i + 1}</span><div><b>${esc(l[1])}</b><p>${esc(l[2])}</p></div><button class="lvb" data-lv="${i}" aria-pressed="${lvOn(i)}"${i === 9 && n < 9 && !lvOn(9) ? " disabled" : ""} aria-label="第 ${i + 1} 關${lvOn(i) ? "已過關，點一下取消" : "過關"}">${lvOn(i) ? "✓" : "過關"}</button></li>`).join("")}</ol>`).join("")}
+    <p class="hint">紀錄只存在按的那支手機，選一個人負責按。前 9 關都過了才能打魔王。</p></div>
+  <div class="box"><h3>新角色<small>${gNow().length} / ${GUEST.length}</small></h3><div class="eg">${GUEST.map(x => { const o = gOpen(x.id); return `<div class="${o ? "" : "lk"}">${av(x.id)}<b>${o ? esc(x.name) : "？？？"}</b><small>${o ? "可以進相機了" : esc(x.need)}</small></div>`; }).join("")}</div></div>
+  <div class="box"><h3>隱藏造型<small>${eg} / 7</small></h3><p class="hint" style="margin-top:0">對著一個人連點五下，看看會發生什麼事。</p><div class="eg">${D.team.map(t => { const o = S.u[t.id]; return `<button data-egg="${t.id}" aria-label="${esc(t.name)}${o ? "，" + esc(EGG[t.id][0]) : "，還沒找到"}">${o ? `<span class="av">${sprite(EGG[t.id][2])}</span>` : av(t.id)}<b>${esc(t.name)}</b><small>${o ? esc(EGG[t.id][1]) : "還沒找到"}</small></button>`; }).join("")}</div></div>
+  <div class="box" id="dgbox"><h3>挖池快手<small>10 秒</small></h3><p class="hint" style="margin-top:0">選一個人，10 秒內狂點「挖」。輸的人去舀水。</p><div class="dgp" role="group" aria-label="誰要挖">${D.team.map(t => `<button data-dgp="${t.id}" aria-pressed="${(ui.dgw || S.me || "sim") === t.id}">${av(t.id)}<small>${esc(t.name)}</small></button>`).join("")}</div>
+    <div class="dgs"><div class="dgw"><i id="dgf"></i></div><p id="dgn" class="tm">0</p><p class="hint" id="dgh" role="status">準備好就按「開始挖」</p></div>
+    <button class="btn wide" id="dgb">開始挖</button>${rk.length ? `<ol class="dgr">${rk.map(t => `<li>${av(t.id)}<b>${esc(t.name)}</b><span>${B[t.id]} 下</span></li>`).join("")}</ol><button class="lnk" id="dgc">清除排行</button>` : ""}</div>`; }
+function dgEnd() { clearInterval(dgt); const d = dg; dg = null; if (!d) return; S.dg = S.dg || {}; const best = S.dg[d.id] || 0, nw = d.n > best; if (nw) S.dg[d.id] = d.n; save(); if (document.body.dataset.v !== "quest") return; const keep = scrollY; renderQuest(); scrollTo(0, keep); $("dgn").textContent = d.n; $("dgf").style.height = Math.min(100, d.n) + "%"; $("dgh").textContent = P[d.id].name + "挖了 " + d.n + " 下" + (nw && best ? "，破自己的紀錄" : "") + (d.n >= 80 ? "，溫泉都噴出來了" : ""); const bt = $("dgb"); bt.disabled = true; bt.textContent = "休息一下"; setTimeout(() => { const x = $("dgb"); if (x && !dg) { x.disabled = false; x.textContent = "再挖一次"; } }, 1500); horn(1); if (nw) boom({particleCount: 90}); }
+function dgHit() { if (!dg) return; if (!dg.end) { dg.end = Date.now() + 10000; clearInterval(dgt); dgt = setInterval(() => { if (!dg) { clearInterval(dgt); return; } const l = dg.end - Date.now(); if (l <= 0 || document.body.dataset.v !== "quest") { dgEnd(); return; } $("dgh").textContent = "剩 " + Math.ceil(l / 1000) + " 秒"; }, 100); } dg.n++; $("dgn").textContent = dg.n; $("dgf").style.height = Math.min(100, dg.n) + "%"; }
+document.addEventListener("pointerdown", e => { if (dg && e.target.closest("#dgb")) { e.preventDefault(); dgHit(); } });
+document.addEventListener("click", e => {
+  const w = e.target.closest(".av[data-w]"); if (w && !e.target.closest("button,a,label,summary")) { if (eggTap(w.dataset.w) && document.body.dataset.v === "me") renderMe(); return; }
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.lv) { if (dg) return; const i = +b.dataset.lv, was = gNow(), keep = scrollY; S.q = S.q || {}; if (S.q[i]) { if (!confirm("要取消第 " + (i + 1) + " 關嗎？")) return; delete S.q[i]; } else S.q[i] = 1; save(); renderQuest(); scrollTo(0, keep); const f = document.querySelector(`[data-lv="${i}"]`); f && f.focus({preventScroll: true}); if (S.q[i] && !gCheck(was)) { beep(1); boom({particleCount: 60}); } return; }
+  if (b.dataset.egg) { eggTap(b.dataset.egg); return; }
+  if (b.dataset.gx) { S.gx = S.gx || {}; S.gx[b.dataset.gx] = !S.gx[b.dataset.gx]; save(); camActors(); renderCam(); return; }
+  if (b.dataset.dgp) { if (dg) return; ui.dgw = b.dataset.dgp; const keep = scrollY; renderQuest(); scrollTo(0, keep); return; }
+  if (b.id === "dgb") { if (!dg) { actx(); dg = {id: ui.dgw || S.me || "sim", n: 0, end: 0}; b.textContent = "挖"; b.classList.add("dig"); $("dgn").textContent = 0; $("dgf").style.height = "0%"; $("dgh").textContent = "點第一下開始算時間"; } else if (e.detail === 0) dgHit(); return; }
+  if (b.id === "dgc") { if (!confirm("清除挖池排行？")) return; S.dg = {}; save(); renderQuest(); }
+});
 const MUST = ["溯溪鞋", "登山杖", "旅平險", "岩盔"];
 const SWIM = ["yubao", "lu", "mia", "yujie"];
 const OWN = ["04", "P1"]; // 材料由負責的人自己帶，其他菜的材料看 food / shop
@@ -1546,7 +1651,7 @@ const mdOpen = d => true;
 const mdToday = () => { const n = new Date(); return n.getFullYear() === 2026 && n.getMonth() === 11 && n.getDate() >= 26 ? (n.getDate() >= 27 ? "27" : "26") : "25"; };
 let ui = {hl: null, roll: 0, a: false, m: false, ra: 0, rm: 0, copied: false};
 try { const d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d) { if (d.pv !== 5) { d.m = {}; d.r = {}; d.pv = 5; } S = Object.assign(S, d); } S.pv = 5; } catch (e) {}
-S.m = S.m || {}; S.r = S.r || {}; S.ms = S.ms || {}; S.bv = S.bv || {}; S.k = S.k || {}; S.b = S.b || {}; S.u = S.u || {}; mkAV(); fillAV();
+S.m = S.m || {}; S.r = S.r || {}; S.ms = S.ms || {}; S.bv = S.bv || {}; S.k = S.k || {}; S.b = S.b || {}; S.u = S.u || {}; if (typeof S.ms === "string") { if (!S.mz && S.ms !== "ok" && S.ms !== "x") S.mz = S.ms; S.ms = {}; } mkG(); mkAV(); fillAV();
 const rnd = n => { try { return crypto.getRandomValues(new Uint32Array(1))[0] % n; } catch (e) { return Math.floor(Math.random() * n); } };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const ck = (k, label, extra = "") => `<li><label><input type="checkbox" data-k="${esc(k)}" ${S.c[S.me + ":" + k] ? "checked" : ""}><span>${label}${extra}</span></label></li>`;
@@ -1571,7 +1676,7 @@ function renderMe() {
     el.innerHTML = `<div class="cs"><h2>選擇角色</h2>
     <div class="cs-top"><button class="cs-big bob" id="tap" aria-label="${esc(h.name)}">${AV[h.id]}</button><div class="cs-info"><p class="nm">${esc(h.name)}</p><span class="cl">${esc(h.cls)}</span><p class="sk">招式：<b>${esc(sk)}</b></p></div></div>
     <div class="cs-grid" role="group" aria-label="角色">${D.team.map(t => `<button data-hl="${t.id}" aria-pressed="${t.id === h.id}">${av(t.id)}${esc(t.name)}</button>`).join("")}</div>
-    ${ui.unl ? `<p class="hint" style="color:#d6ea6e;font-weight:900">解鎖隱藏版！</p>` : ""}${h.alts ? (() => { const k = skins(h.id), i = (+S.k[h.id] || 0) % k.length; return `<button class="btn w sw" id="sk" style="display:block;margin:12px auto 0;background:var(--plastic);color:var(--ink);border:1px solid rgba(214,234,110,.45);box-shadow:var(--gloss)">換裝：${esc(k[i][0])} → ${esc(k[(i + 1) % k.length][0])}</button>`; })() : ""}<button class="btn go" data-me="${h.id}">就是我！</button><p class="hint">選一次就好，這支手機會記住。</p></div>`;
+    ${skins(h.id).length > 1 ? (() => { const k = skins(h.id), i = (+S.k[h.id] || 0) % k.length; return `<button class="btn w sw" id="sk" style="display:block;margin:12px auto 0;background:var(--plastic);color:var(--ink);border:1px solid rgba(214,234,110,.45);box-shadow:var(--gloss)">換裝：${esc(k[i][0])} → ${esc(k[(i + 1) % k.length][0])}</button>`; })() : ""}<button class="btn go" data-me="${h.id}">就是我！</button><p class="hint">選一次就好，這支手機會記住。</p></div>`;
     return;
   }
   const t = P[S.me], all = items(S.me), done = all.filter(x => S.c[S.me + ":" + x[0]]).length;
@@ -1623,7 +1728,7 @@ function renderHome() {
   const sl = shopAll().filter(x => !S.b[x[0]]).length;
   $("home").innerHTML = cd + nowCard() + cta
     + `<a class="cta plain" href="#shop">${IC.cart}<span><b>全聯要買什麼</b><small>${sl ? `還有 ${sl} 樣` : "都買好了 ✓"}</small></span><i>→</i></a>`
-    + `<div class="tiles"><a href="#recipes">${IC.pan}<b>食譜</b><small>10 道菜怎麼做</small></a><a href="#team">${IC.team}<b>全隊</b><small>誰做什麼、帶什麼</small></a><a href="#water">${IC.drop}<b>溪況與天氣</b><small>影片、降雨</small></a><a href="#bake">${IC.star}<b>甜點大賽</b><small>12/25 全聯抽籤・12/26 晚上比</small></a><a href="#cam">${IC.phone}<b>鏟子超人相機</b><small>小人跑進溫泉・拍照任務</small></a><a href="#award">${IC.spark}<b>12/27 頒獎</b><small>小天使公開・任務王</small></a><a href="#day">${IC.sun}<b>白天可以玩什麼</b><small>山林躲貓貓・拍照任務</small></a><a href="#night">${IC.snow}<b>晚上可以做什麼</b><small>喝酒遊戲・狼人殺</small></a></div>`
+    + `<div class="tiles"><a href="#quest" class="full">${IC.star}<b>鏟子超人闖關</b><small>10 關・5 個新角色・7 個隱藏造型</small></a><a href="#recipes">${IC.pan}<b>食譜</b><small>10 道菜怎麼做</small></a><a href="#team">${IC.team}<b>全隊</b><small>誰做什麼、帶什麼</small></a><a href="#water">${IC.drop}<b>溪況與天氣</b><small>影片、降雨</small></a><a href="#bake">${IC.star}<b>甜點大賽</b><small>12/25 全聯抽籤・12/26 晚上比</small></a><a href="#cam">${IC.phone}<b>鏟子超人相機</b><small>小人跑進溫泉・拍照任務</small></a><a href="#award">${IC.spark}<b>12/27 頒獎</b><small>小天使公開・任務王</small></a><a href="#day">${IC.sun}<b>白天可以玩什麼</b><small>山林躲貓貓・拍照任務</small></a><a href="#night">${IC.snow}<b>晚上可以做什麼</b><small>喝酒遊戲・狼人殺</small></a></div>`
 
     + `<details class="help"><summary>${IC.phone}山裡沒訊號，進山前必做</summary><p>這頁開過一次就能離線看。12/25 中午入山前：</p><p>1. 有網路時打開這頁，點過「我的」。<br>2. 開飛航模式，再打開一次，確認看得到。<br>3. 把離線版 PDF 存到手機當備用。</p></details>`;
 }
@@ -1816,14 +1921,14 @@ const CIM = {};
 const cimg = (id, pose) => { const ck = id + ":" + (pose || "stand"); if (!CIM[ck]) { const im = new Image(); let s = AV[id] || ""; if (pose && pose !== "stand") { const k = skins(id), i = (+S.k[id] || 0) % k.length; s = sprite(Object.assign({}, k[i][1], {pose})); } s = s.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="260" '); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s); CIM[ck] = im; } return CIM[ck]; };
 
 /* free placement */
-const cpOf = (id, i) => { S.cp = S.cp || {}; if (!S.cp[id]) S.cp[id] = {x: (i + .5) / D.team.length, y: .95, p: "stand", s: 1, f: false}; return S.cp[id]; };
+const cpOf = (id, i) => { S.cp = S.cp || {}; if (!S.cp[id]) S.cp[id] = Object.assign({x: (i + .5) / D.team.length, y: .95, p: "stand", s: 1, f: false}, i < 0 ? gSpot(id) : {}); return S.cp[id]; };
 function freeBox(a, W, H) { const c = cpOf(a.id, D.team.findIndex(tm => tm.id === a.id)), h = H * .2 * c.s, w = h * 16 / 26;
   return c.p === "lie" ? {c, h, w, x: c.x * W - h / 2, y: c.y * H - w, bw: h, bh: w} : {c, h, w, x: c.x * W - w / 2, y: c.y * H - h, bw: w, bh: h}; }
 function drawFree(x, W, H) { ACT.forEach(a => { const b = freeBox(a, W, H), im = cimg(a.id, b.c.p);
   if (b.c.p === "sit") { x.fillStyle = "rgba(120,110,130,.9)"; x.beginPath(); x.ellipse(b.x + b.w * .45, b.y + b.h * .86, b.w * .55, b.h * .09, 0, 0, 7); x.fill(); }
   x.save(); x.imageSmoothingEnabled = false;
   if (b.c.p === "lie") { x.translate(b.x + b.bw / 2, b.y + b.bh / 2); x.rotate(-Math.PI / 2); if (b.c.f) x.scale(1, -1); if (im.complete && im.naturalWidth) x.drawImage(im, -b.w / 2, -b.h / 2, b.w, b.h); x.restore(); }
-  else { if (b.c.f) { x.translate(b.x + b.w / 2, 0); x.scale(-1, 1); x.translate(-(b.x + b.w / 2), 0); } if (im.complete && im.naturalWidth) x.drawImage(im, b.x, b.y, b.w, b.h); x.restore(); if (b.c.p !== "cheer") hat(x, b.x, b.y + (b.h - b.h) , b.w, b.h); else hat(x, b.x, b.y, b.w, b.h); }
+  else { if (b.c.f) { x.translate(b.x + b.w / 2, 0); x.scale(-1, 1); x.translate(-(b.x + b.w / 2), 0); } if (im.complete && im.naturalWidth) x.drawImage(im, b.x, b.y, b.w, b.h); x.restore(); hat(x, b.x, b.y, b.w, b.h, a.id); }
   if (ui.csel === a.id && !x.__cap) { x.save(); x.setLineDash([W * .012, W * .01]); x.strokeStyle = "#fff"; x.lineWidth = Math.max(2, W * .005); x.strokeRect(b.x - 4, b.y - 4, b.bw + 8, b.bh + 8); x.restore(); } }); }
 function renderTool() { const el = $("ctool"); if (!el) return;
   if (ui.cert) { el.innerHTML = `<div class="ctl-h">${av(ui.cert[1])}<b>獎狀框：${esc(P[ui.cert[1]].name)}・${esc(ui.cert[0])}</b><button class="lnk" id="cxc">拿掉</button></div><p class="hint" style="margin:0">得獎的人站中間，旁邊的人可以一起入鏡。</p>`; return; } if ((S.cm || "walk") !== "free") { el.innerHTML = ""; return; }
@@ -1837,16 +1942,16 @@ function renderTool() { const el = $("ctool"); if (!el) return;
     if (!hit) { ui.csel = null; renderTool(); return; } e.preventDefault(); ui.csel = hit.id; const c = cpOf(hit.id, 0); drag = {id: hit.id, dx: c.x - fx, dy: c.y - fy}; ACT.push(ACT.splice(ACT.indexOf(hit), 1)[0]); $("cov").setPointerCapture(e.pointerId); renderTool(); });
   document.addEventListener("pointermove", e => { if (!drag) return; const [fx, fy] = pos(e), c = S.cp[drag.id]; c.x = Math.max(0, Math.min(1, fx + drag.dx)); c.y = Math.max(.1, Math.min(1.05, fy + drag.dy)); });
   document.addEventListener("pointerup", () => { if (drag) { drag = null; save(); } }); })();
-function camActors() { const ids = D.team.map(t => t.id).filter(id => !(S.cx || {})[id]); at0 = performance.now(); ACT = ids.map((id, i) => ({id, i, n: ids.length, x: .1 + .8 * Math.random(), dir: Math.random() < .5 ? -1 : 1, sp: .05 + Math.random() * .05, ph: Math.random() * 6})); }
+function camActors() { const ids = camIds(); at0 = performance.now(); ACT = ids.map((id, i) => ({id, i, n: ids.length, x: .1 + .8 * Math.random(), dir: Math.random() < .5 ? -1 : 1, sp: .05 + Math.random() * .05, ph: Math.random() * 6})); }
 function renderCam() { Object.keys(CIM).forEach(k => delete CIM[k]); S.cm = S.cm || "walk"; S.cf = S.cf || "none";
   $("cmode").innerHTML = CMODES.map(([k, l]) => `<button data-cm="${k}" aria-pressed="${S.cm === k}">${l}</button>`).join("");
   $("cflt").innerHTML = CFLT.map(([k, l]) => `<button data-cf="${k}" aria-pressed="${S.cf === k}">${l}</button>`).join("");
-  $("cwho").innerHTML = D.team.map(tm => `<button data-cw="${tm.id}" aria-pressed="${!(S.cx || {})[tm.id]}">${av(tm.id)}<small>${esc(tm.name)}</small></button>`).join("");
+  $("cwho").innerHTML = D.team.map(tm => `<button data-cw="${tm.id}" aria-pressed="${!(S.cx || {})[tm.id]}">${av(tm.id)}<small>${esc(tm.name)}</small></button>`).join("") + gNow().map(id => `<button data-gx="${id}" aria-pressed="${!!(S.gx || {})[id]}">${av(id)}<small>${esc(P[id].name)}</small></button>`).join("");
   $("clb").innerHTML = CLB.map(([k, l]) => `<button data-clb="${k}" aria-pressed="${(S.clb || "en") === k}">${l}</button>`).join("");
   $("ctm").textContent = "3 秒倒數：" + (S.ctm ? "開" : "關"); $("cmo").textContent = "顯示在照片上：" + (S.cmo ? "開" : "關");
   $("cmt").textContent = S.cmi != null ? PMIS[S.cmi] : "還沒抽";
   const f = CFLT.find(x => x[0] === S.cf)[2]; $("cv").style.filter = f; $("cimg").style.filter = f;
-  if (!ACT.length || ACT.length !== D.team.filter(x => !(S.cx || {})[x.id]).length) camActors(); $("cov").classList.toggle("free", S.cm === "free"); renderTool(); }
+  if (!ACT.length || ACT.length !== camIds().length) camActors(); $("cov").classList.toggle("free", S.cm === "free"); renderTool(); }
 async function camStart() { camStop(); const v = $("cv"); if (!csrc) { $("cimg").hidden = true; }
   craf = requestAnimationFrame(camLoop);
   if (csrc) return;
@@ -1854,12 +1959,12 @@ async function camStart() { camStop(); const v = $("cv"); if (!csrc) { $("cimg")
   try { cst = await navigator.mediaDevices.getUserMedia({video: {facingMode: cfac, width: {ideal: 1280}, height: {ideal: 960}}, audio: false}); if (document.body.dataset.v !== "cam") { camStop(); return; } v.srcObject = cst; v.hidden = false; v.classList.toggle("mir", cfac === "user"); await v.play().catch(() => {}); $("chint").textContent = ""; }
   catch (e) { v.hidden = true; $("chint").textContent = "開不了相機：可能沒給權限，或是在 claude.ai 裡開的。請用 GitHub 的網址打開，或按「用相簿的照片」。"; } }
 function camStop() { if (cst) { cst.getTracks().forEach(x => x.stop()); cst = null; } cancelAnimationFrame(craf); }
-function hat(x, px, py, w, h) { x.fillStyle = "#c8372d"; x.beginPath(); x.moveTo(px + w * .14, py + h * .13); x.lineTo(px + w * .86, py + h * .13); x.lineTo(px + w * .78, py - h * .1); x.closePath(); x.fill(); x.fillStyle = "#fff"; x.fillRect(px + w * .1, py + h * .1, w * .8, h * .05); x.beginPath(); x.arc(px + w * .8, py - h * .1, w * .09, 0, 7); x.fill(); }
+function hat(x, px, py, w, h, id) { if (id && lookOf(id).nh) return; x.fillStyle = "#c8372d"; x.beginPath(); x.moveTo(px + w * .14, py + h * .13); x.lineTo(px + w * .86, py + h * .13); x.lineTo(px + w * .78, py - h * .1); x.closePath(); x.fill(); x.fillStyle = "#fff"; x.fillRect(px + w * .1, py + h * .1, w * .8, h * .05); x.beginPath(); x.arc(px + w * .8, py - h * .1, w * .09, 0, 7); x.fill(); }
 function pool(x, W, H, front) { const cx = W / 2, cy = H * .9, rx = W * .44, ry = H * .085; x.save(); x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2); if (!front) x.lineTo(cx + rx, cy); x.closePath();
   if (front) { x.fillStyle = "rgba(150,222,226,.82)"; x.fill(); x.strokeStyle = "rgba(255,255,255,.9)"; x.lineWidth = Math.max(2, W * .006); x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, Math.PI); x.stroke(); }
   else { x.fillStyle = "rgba(120,200,210,.7)"; x.fill(); } x.restore(); }
 function steam(x, W, H, t) { x.save(); x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = Math.max(2, W * .007); x.lineCap = "round"; [.3, .5, .7].forEach((p, i) => { const bx = W * p, by = H * .8, o = Math.sin(t / 600 + i) * W * .015; x.beginPath(); x.moveTo(bx, by); x.bezierCurveTo(bx + o + W * .03, by - H * .05, bx - o - W * .03, by - H * .09, bx + o, by - H * .14); x.stroke(); }); x.restore(); }
-function drawAct(x, a, px, py, w, h, flip) { const im = cimg(a.id); x.save(); x.imageSmoothingEnabled = false; if (flip) { x.translate(px + w / 2, 0); x.scale(-1, 1); x.translate(-(px + w / 2), 0); } if (im.complete && im.naturalWidth) x.drawImage(im, px, py, w, h); x.restore(); hat(x, px, py, w, h); }
+function drawAct(x, a, px, py, w, h, flip) { const im = cimg(a.id); x.save(); x.imageSmoothingEnabled = false; if (flip) { x.translate(px + w / 2, 0); x.scale(-1, 1); x.translate(-(px + w / 2), 0); } if (im.complete && im.naturalWidth) x.drawImage(im, px, py, w, h); x.restore(); hat(x, px, py, w, h, a.id); }
 
 /* award certificate frame */
 function certFrame(x, W, H) { const [aw, id] = ui.cert, nm = P[id] ? P[id].name : "", b = W * .06, top = H * .17, bot = H * .15, SF = '"Noto Serif TC","Songti TC",serif';
@@ -1906,9 +2011,9 @@ function drawOv(x, W, H, t, dt) { const h = H * .2, w = h * 16 / 26, mode = S.cm
   if (mode === "free") drawFree(x, W, H);
   if (mode === "run") { steam(x, W, H, t); pool(x, W, H, false); }
   const soaked = [];
-  if (mode !== "free") ACT.forEach(a => { let px, py, flip = false; const base = H * .97 - h - (a.i % 2) * H * .03;
+  if (mode !== "free") (mode === "line" && ACT.length > 7 ? ACT.slice().sort((p, q) => q.i - p.i) : ACT).forEach(a => { let px, py, flip = false; const base = H * .97 - h - (a.i % 2) * H * .03;
     if (mode === "walk") { a.x += a.dir * a.sp * dt / 1000; if (a.x > .95) { a.x = .95; a.dir = -1; } if (a.x < .05) { a.x = .05; a.dir = 1; } flip = a.dir < 0; px = a.x * W - w / 2; py = base - Math.abs(Math.sin(t / 130 + a.ph)) * h * .06; }
-    else if (mode === "line") { px = W * (a.i + .5) / a.n - w / 2; py = base - Math.abs(Math.sin(t / 300 + a.i * .6)) * h * .08; }
+    else if (mode === "line") { const bk = a.n > 7 && a.i > 6; px = (bk ? W * (a.i - 6.5) / (a.n - 7) : W * (a.i + .5) / Math.min(a.n, 7)) - w / 2; py = base - Math.abs(Math.sin(t / 300 + a.i * .6)) * h * .08 - (bk ? h * .8 : 0); }
     else { const cyc = 10000, p = ((t - at0) % cyc) / 1000 - a.i * .45, slot = W * (.5 + (a.i - (a.n - 1) / 2) * (.8 / Math.max(a.n, 1))) - w / 2, gy = H * .97 - h, sy = H * .9 - h * .5;
       if (p < 0) { px = -w * 2; py = gy; }
       else if (p < 2.2) { const k = p / 2.2; px = -w + (slot + w) * k; py = gy - Math.abs(Math.sin(p * 14)) * h * .06 - (H * .12) * k; }
@@ -1955,7 +2060,7 @@ const MU = {piano: [["Joy to the World", "p1"], ["Silent Night", "p2"], ["Hark! 
   orch: [["O Tannenbaum", "o1"], ["Angels We Have Heard on High", "o2"], ["Good King Wenceslas", "o3"], ["Fum, Fum, Fum", "o4"], ["We Wish You a Merry Christmas", "o5"]]};
 const MC = "ddd-music-v1", mUrl = k => "music/" + k + ".mp3", mus = new Audio(); mus.preload = "none";
 let mu = {on: false, cur: null, err: 0, tried: false, open: false, dl: ""};
-const muList = () => MU[S.ms === "orch" ? "orch" : "piano"];
+const muList = () => MU[S.mz === "orch" ? "orch" : "piano"];
 const muName = () => { const x = [...MU.piano, ...MU.orch].find(y => y[1] === mu.cur); return x ? x[0] : ""; };
 function muCache(u) { try { if (window.caches) caches.open(MC).then(c => c.match(u).then(m => m || c.add(u))).catch(() => {}); } catch (e) {} }
 function muNext() { const l = muList(); let k; do { k = rnd(l.length); } while (l.length > 1 && l[k][1] === mu.cur); mu.cur = l[k][1]; mus.src = mUrl(mu.cur); mus.volume = .45; mu.on = true;
@@ -1965,9 +2070,9 @@ function muStop() { mus.pause(); mu.on = false; muBtn(); }
 mus.addEventListener("ended", () => { if (mu.on) muNext(); });
 mus.addEventListener("error", () => { if (!mu.on) return; mu.err++; if (mu.err < 3) muNext(); else { mu.on = false; mu.dl = "沒網路又還沒下載，先連網按「下載音樂」"; muBtn(); } });
 function muBtn() { const b = $("mub"); if (b) { b.setAttribute("aria-pressed", mu.on); b.classList.toggle("on", mu.on); } renderMup(); }
-function renderMup() { const p = $("mup"); if (!p) return; p.hidden = !mu.open; if (!mu.open) return; const st = S.ms === "orch" ? "orch" : "piano";
+function renderMup() { const p = $("mup"); if (!p) return; p.hidden = !mu.open; if (!mu.open) return; const st = S.mz === "orch" ? "orch" : "piano";
   p.innerHTML = `<div class="mup-h"><b>聖誕音樂</b><button class="lnk" id="mux" aria-label="關閉">關閉</button></div>
-  <div class="seg3"><button data-ms="piano" aria-pressed="${st === "piano"}">鋼琴版</button><button data-ms="orch" aria-pressed="${st === "orch"}">交響樂版</button></div>
+  <div class="seg3"><button data-mz="piano" aria-pressed="${st === "piano"}">鋼琴版</button><button data-mz="orch" aria-pressed="${st === "orch"}">交響樂版</button></div>
   <p class="mup-now">${mu.on ? "正在播：" + esc(muName()) : "目前沒有播放"}</p>
   <div class="row"><button class="btn" id="mupl">${mu.on ? "停止" : "播放"}</button><button class="btn w" id="munx">下一首</button></div>
   <button class="btn w mudl" id="mudl">${mu.dl || "下載音樂（12 MB，沒訊號也能播）"}</button>
@@ -1984,8 +2089,8 @@ function route() {
   if (/^r(\d\d|P\d)$/.test(v)) { open = v; v = "recipes"; }
   if (v === "menu") v = "trip";
   if (v === "water") { ui.day = "water"; renderTrip(); v = "trip"; }
-  if (!["home", "trip", "me", "recipes", "team", "bake", "shop", "cam", "award", "night", "day"].includes(v)) v = "home";
-  document.body.dataset.v = v; if (!open) { scrollTo(0, 0); requestAnimationFrame(() => scrollTo(0, 0)); setTimeout(() => scrollTo(0, 0), 60); } if (v === "home") renderHome(); if (v === "bake") { renderBake(); renderTimer(); renderVote(); } else clearInterval(tmi); if (v === "cam") { renderCam(); camStart(); } else camStop(); if (v === "award") renderAward(); if (v === "night") renderQ(); if (v === "day") renderHd(); if (v === "shop") renderShop();
+  if (!["home", "trip", "me", "recipes", "team", "bake", "shop", "cam", "award", "night", "day", "quest"].includes(v)) v = "home";
+  document.body.dataset.v = v; if (!open) { scrollTo(0, 0); requestAnimationFrame(() => scrollTo(0, 0)); setTimeout(() => scrollTo(0, 0), 60); } if (v === "home") renderHome(); if (v === "bake") { renderBake(); renderTimer(); renderVote(); } else clearInterval(tmi); if (v === "cam") { renderCam(); camStart(); } else camStop(); if (v === "award") renderAward(); if (v === "quest") renderQuest(); if (v === "night") renderQ(); if (v === "day") renderHd(); if (v === "shop") renderShop();
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   const nv = v === "recipes" ? "trip" : (v === "team" || v === "bake" || v === "shop") ? "home" : v; document.querySelectorAll("nav a").forEach(a => a.getAttribute("href") === "#" + nv ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   if (open) { const d = $(open); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({block: "start"}), 30); } }
@@ -1996,9 +2101,7 @@ document.addEventListener("click", async e => {
   if (b.dataset.hl) { ui.hl = b.dataset.hl; renderMe(); const n = document.querySelector(`[data-hl="${ui.hl}"]`); n && n.focus(); return; }
   if (b.dataset.me) { ui.open = undefined; ui.tab = "list"; S.me = b.dataset.me; ui.a = ui.m = false; save(); renderMe(); scrollTo(0, 0); return; }
   const id = b.id;
-  if (id === "tap") { const h = P[ui.hl] || D.team[0]; ui.taps = ui.tapId === h.id ? (ui.taps || 0) + 1 : 1; ui.tapId = h.id;
-    if (ui.taps >= 5 && h.alts && h.alts.some(a => a[2]) && !S.u[h.id]) { S.u[h.id] = true; S.k[h.id] = skins(h.id).length - 1; ui.unl = true; save(); mkAV(); renderMe(); renderTrip(); renderTeam(); setTimeout(() => { ui.unl = false; renderMe(); }, 2500); }
-    return; }
+  if (id === "tap") { const h = P[ui.hl] || D.team[0]; if (eggTap(h.id)) renderMe(); return; }
   if (id === "sk") { const h = P[ui.hl] || D.team[0]; S.k[h.id] = ((+S.k[h.id] || 0) + 1) % skins(h.id).length; save(); mkAV(); fillAV(); renderMe(); renderTrip(); renderTeam(); $("sk") && $("sk").focus(); return; }
   if (b.dataset.acc) { ui.open = ui.open === b.dataset.acc ? null : b.dataset.acc; renderMe(); const n = document.querySelector(`[data-acc="${b.dataset.acc}"]`); n && n.scrollIntoView({block: "nearest"}); return; }
   if (b.dataset.tab) { ui.tab = b.dataset.tab; renderMe(); return; }
@@ -2007,7 +2110,7 @@ document.addEventListener("click", async e => {
   if (id === "mux") { mu.open = false; renderMup(); return; }
   if (id === "mupl") { if (mu.on) { muStop(); S.mu = true; } else { S.mu = false; mu.err = 0; muStart(); } save(); return; }
   if (id === "munx") { S.mu = false; save(); mu.err = 0; muNext(); return; }
-  if (b.dataset.ms) { S.ms = b.dataset.ms; S.mu = false; save(); mu.err = 0; muNext(); return; }
+  if (b.dataset.mz) { S.mz = b.dataset.mz; S.mu = false; save(); mu.err = 0; muNext(); return; }
   if (id === "mudl") { if (!/^下載中/.test(mu.dl)) muDL(); return; }
   if (b.dataset.cp) { cpOf(ui.csel, 0).p = b.dataset.cp; save(); renderTool(); return; }
   if (id === "cfl2") { const c = cpOf(ui.csel, 0); c.f = !c.f; save(); return; }

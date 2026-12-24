@@ -463,7 +463,7 @@ body[data-v=me] .pk{margin-bottom:12px}
 <div class="ctool" id="ctool"></div>
 <div class="crow"><button class="shut" id="csh" aria-label="拍照"></button></div>
 <p class="hint" id="chint" style="text-align:center"></p>
-<div class="box ck"><h3>模式</h3><div class="seg3" id="cmode"></div><h3>誰要出場</h3><div class="cwho" id="cwho"></div><h3>濾鏡</h3><div class="seg3" id="cflt"></div>
+<div class="box ck"><h3>模式</h3><div class="seg3" id="cmode"></div><h3>誰要出場</h3><div class="cwho" id="cwho"></div><h3>濾鏡</h3><div class="seg3" id="cflt"></div><h3>左上角</h3><div class="seg3" id="clb"></div>
 <div class="row"><button class="btn w" id="cflip">換前／後鏡頭</button><button class="btn w" id="ctm"></button><label class="btn w cfl" for="cfile">用相簿的照片</label><input type="file" id="cfile" accept="image/*" hidden></div></div>
 <div class="box ck"><h3>拍照任務</h3><p class="hint" style="margin-top:0">晚上無聊就抽一題，拍好給大家看。</p><p class="cmt" id="cmt"></p><div class="row"><button class="btn" id="cmd">抽拍照任務</button><button class="btn w" id="cmo"></button></div></div>
 </section>
@@ -1833,6 +1833,7 @@ function renderCam() { Object.keys(CIM).forEach(k => delete CIM[k]); S.cm = S.cm
   $("cmode").innerHTML = CMODES.map(([k, l]) => `<button data-cm="${k}" aria-pressed="${S.cm === k}">${l}</button>`).join("");
   $("cflt").innerHTML = CFLT.map(([k, l]) => `<button data-cf="${k}" aria-pressed="${S.cf === k}">${l}</button>`).join("");
   $("cwho").innerHTML = D.team.map(tm => `<button data-cw="${tm.id}" aria-pressed="${!(S.cx || {})[tm.id]}">${av(tm.id)}<small>${esc(tm.name)}</small></button>`).join("");
+  $("clb").innerHTML = CLB.map(([k, l]) => `<button data-clb="${k}" aria-pressed="${(S.clb || "en") === k}">${l}</button>`).join("");
   $("ctm").textContent = "3 秒倒數：" + (S.ctm ? "開" : "關"); $("cmo").textContent = "顯示在照片上：" + (S.cmo ? "開" : "關");
   $("cmt").textContent = S.cmi != null ? PMIS[S.cmi] : "還沒抽";
   const f = CFLT.find(x => x[0] === S.cf)[2]; $("cv").style.filter = f; $("cimg").style.filter = f;
@@ -1868,6 +1869,27 @@ function certFrame(x, W, H) { const [aw, id] = ui.cert, nm = P[id] ? P[id].name 
   const h = (H - top - bot) * .42, w = h * 16 / 26, ax = b + W * .02, ay = H - bot - h - H * .005, im = cimg(id, "cheer");
   x.imageSmoothingEnabled = false; if (im.complete && im.naturalWidth) x.drawImage(im, ax, ay, w, h); hat(x, ax, ay, w, h);
   x.restore(); }
+const PXF = {"ERZI HOT SPRING":[119,10,["7e7c7e3e00423c7f003c7c7c3e423c","404202080042420800424242086242","404202080042420800424242086242","404204080042420800404242085240","7c7c0808007e420800307c7c085240","4048100800424208000c4048084a4e","404420080042420800024044084a42","404440080042420800424044084642","404240080042420800424042084646","7e427e3e00423c08003c40423e423a"]],"二子温泉":[64,15,["0000000020000080","00000ff813fc0100","000000100a040ff8","1ffc002002040808","0000004043fc0ff8","0000008022040808","0000008012040808","00007fff03fc0ff8","0000008008000082","000000800ffe3ec4","00000080149202a8","0000008014920490","7fff00802492188c","0000008024926083","000003804fff0380"]],"FUTAGO ONSEN":[95,10,["7e427f183c3c003c423c7e42","404208244242004262424062","404208244242004262424062","404208424042004252404052","7c4208424042004252307c52","4042087e4e4200424a0c404a","40420842424200424a02404a","404208424242004246424046","404208424642004246424046","403c08423a3c003c423c7e42"]],"ふたごおんせん":[111,13,["0100040000020400010000200100","0080040007050400010008200100","0040078000f20784010008200100","00403c0000403c02020008200200","0080040000800401020009fe0200","0100047c0000040002007e200200","01000808000004f0040008200400","0080080000000708058008200580","0048080008000c04064008c00640","0824110010001404084008000840","1022110010002404084208000842","2441208008002408104404001044","4381207e07f81830103803f01038"]],"林栄新光":[64,15,["0808110808060080","0808088808781084","080800107f400884","7f7f3ffe22400488","0808200212400490","08082082147f0080","1c1c00807f447fff","1a1c7fff08440220","192a02a07f440220","282a02a018440220","284904901c440420","488808882a840420","0808108428840821","0808608349041021","080800800804601f"]],"大滝":[32,15,["00802020","00801020","00800bfe","00800104","3ffe4088","008027ff","00801000","014003fe","01400a22","02200bfe","02201222","04101222","080823fe","10042021","2002401f"]]};
+const SPA = [[1,0],[4,0],[7,0],[0,1],[3,1],[6,1],[1,2],[4,2],[7,2],[0,3],[3,3],[6,3],[0,5],[9,5],[0,6],[1,6],[8,6],[9,6],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7],[7,7],[8,7],[2,8],[3,8],[4,8],[5,8],[6,8],[7,8]];
+const CLB = [["en", "英文"], ["jp", "日文"], ["eki", "日本車站牌"], ["off", "不要"]], LBC = {};
+function pxPut(x, key, X, Y, k, col, bold) { const [w, h, r] = PXF[key]; x.fillStyle = col; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (parseInt(r[j][i >> 2], 16) & (8 >> (i & 3))) x.fillRect(X + i * k, Y + j * k, bold ? 2 * k : k, k); }
+function pxIcon(x, X, Y, k, col) { x.fillStyle = col; SPA.forEach(([i, j]) => x.fillRect(X + i * k, Y + j * k, k, k)); }
+function lbCanvas(st) { if (LBC[st]) return LBC[st]; const c = document.createElement("canvas"), x = c.getContext("2d"), SH = "#2a2040", wd = key => PXF[key][0], ht = key => PXF[key][1];
+  if (st === "en" || st === "jp") { const k = 4, ki = 6, iw = 10 * ki, ih = 9 * ki, t = st === "en" ? "ERZI HOT SPRING" : "二子温泉", bold = st === "en", th = ht(t) * k, tw = (wd(t) + (bold ? 1 : 0)) * k, lh = Math.max(th, ih), tx = iw + 4 * k, sub = st === "jp" ? "FUTAGO ONSEN" : "", k2 = 2, sy = lh + 3 * k;
+    c.width = tx + Math.max(tw, sub ? (wd(sub) + 1) * k2 : 0) + k; c.height = (sub ? sy + ht(sub) * k2 + k2 : lh + k);
+    const iy = Math.round((lh - ih) / 2), ty = Math.round((lh - th) / 2);
+    pxIcon(x, k, iy + k, ki, SH); pxIcon(x, 0, iy, ki, "#ff8a4c"); pxPut(x, t, tx + k, ty + k, k, SH, bold); pxPut(x, t, tx, ty, k, "#fff", bold);
+    if (sub) { pxPut(x, sub, tx + k2, sy + k2, k2, SH, true); pxPut(x, sub, tx, sy, k2, "#ffe08a", true); } }
+  else { const u = 3, pad = 5, band = 19, ar = 4, Wu = Math.max(wd("ふたごおんせん"), wd("二子温泉") * 2, wd("FUTAGO ONSEN") + 1, ar + 2 + wd("林栄新光") + 12 + wd("大滝") + 2 + ar) + pad * 2,
+      y1 = pad + ht("ふたごおんせん") + 3, y2 = y1 + ht("二子温泉") * 2 + 3, Hu = y2 + ht("FUTAGO ONSEN") + 5 + band, by = Hu - 1 - band, cx = w => Math.floor((Wu - w) / 2);
+    c.width = (Wu + 1) * u; c.height = (Hu + 1) * u; const R = (X, Y, w, h, col) => { x.fillStyle = col; x.fillRect(X * u, Y * u, w * u, h * u); };
+    R(2, 1, Wu - 2, Hu, "rgba(42,32,64,.5)"); R(1, 2, Wu, Hu - 2, "rgba(42,32,64,.5)");
+    R(1, 0, Wu - 2, Hu, SH); R(0, 1, Wu, Hu - 2, SH); R(1, 1, Wu - 2, Hu - 2, "#fdfbf4"); R(1, by, Wu - 2, band, "#a0559f"); R(1, by + band - 1, Wu - 2, 1, "#7d3f7c");
+    pxPut(x, "ふたごおんせん", cx(wd("ふたごおんせん")) * u, pad * u, u, SH, false); pxPut(x, "二子温泉", cx(wd("二子温泉") * 2) * u, y1 * u, 2 * u, SH, false); pxPut(x, "FUTAGO ONSEN", cx(wd("FUTAGO ONSEN") + 1) * u, y2 * u, u, "#7a6a92", true);
+    const ty = by + Math.floor((band - ht("林栄新光")) / 2), ay = by + Math.floor((band - 7) / 2), tri = (X, dir) => { for (let j = 0; j < 7; j++) { const n = 4 - Math.abs(3 - j); R(dir < 0 ? X + 4 - n : X, ay + j, n, 1, "#fff"); } };
+    tri(pad, -1); pxPut(x, "林栄新光", (pad + ar + 2) * u, ty * u, u, "#fff", false); pxPut(x, "大滝", (Wu - pad - ar - 2 - wd("大滝")) * u, ty * u, u, "#fff", false); tri(Wu - pad - ar, 1); }
+  return LBC[st] = c; }
+function drawLabel(x, W, H) { const st = S.clb || "en"; if (st === "off") return H * .032; const c = lbCanvas(st), s = W / 1080, T = H * .032; x.save(); x.imageSmoothingEnabled = false; x.drawImage(c, W * .04, T, c.width * s, c.height * s); x.restore(); return T + c.height * s + H * .012; }
 function drawOv(x, W, H, t, dt) { const h = H * .2, w = h * 16 / 26, mode = S.cm || "walk";
   if (!SNOW.length) for (let i = 0; i < 40; i++) SNOW.push([Math.random(), Math.random(), .3 + Math.random() * .7]);
   x.fillStyle = "rgba(255,255,255,.85)"; SNOW.forEach(s => { s[1] = (s[1] + dt * .00004 * (1 + s[2])) % 1; x.beginPath(); x.arc(s[0] * W, s[1] * H, Math.max(1.5, W * .004 * s[2]), 0, 7); x.fill(); });
@@ -1885,10 +1907,9 @@ function drawOv(x, W, H, t, dt) { const h = H * .2, w = h * 16 / 26, mode = S.cm
       else { px = slot; py = sy + Math.sin(t / 400 + a.i) * h * .02; soaked.push(a); if (p < 3.3) { x.fillStyle = "rgba(255,255,255,.9)"; for (let j = 0; j < 6; j++) { const an = j / 6 * Math.PI * 2, r = h * (.2 + (p - 2.9) * 1.2); x.beginPath(); x.arc(px + w / 2 + Math.cos(an) * r, sy + h * .5 + Math.sin(an) * r * .3, h * .04, 0, 7); x.fill(); } } } }
     drawAct(x, a, px, py, w, h, flip); });
   if (mode === "run") pool(x, W, H, true);
-  x.save(); const fs = Math.max(12, W * .034); x.font = `900 ${fs}px "Noto Sans TC",sans-serif`; x.textBaseline = "top"; const lb = "鏟子超人嘟嘟嘟・二子溫泉 " + ((new Date().getMonth() === 11) ? (new Date().getMonth() + 1) + "/" + new Date().getDate() : "12/25–27"), tw = x.measureText(lb).width;
-  x.fillStyle = "rgba(201,147,214,.85)"; x.beginPath(); x.roundRect ? x.roundRect(W * .03, H * .03, tw + fs, fs * 1.6, fs * .8) : x.rect(W * .03, H * .03, tw + fs, fs * 1.6); x.fill(); x.fillStyle = "#fff"; x.fillText(lb, W * .03 + fs / 2, H * .03 + fs * .3);
-  if (S.cmo && S.cmi != null) { const m = "拍照任務：" + PMIS[S.cmi], mw = Math.min(x.measureText(m).width, W * .9); x.fillStyle = "rgba(255,246,214,.92)"; x.fillRect(W * .03, H * .03 + fs * 1.9, mw + fs, fs * 1.6); x.fillStyle = "#5a2e6b"; x.fillText(m, W * .03 + fs / 2, H * .03 + fs * 2.2, W * .9); }
-  x.restore(); }
+  const ly = drawLabel(x, W, H);
+  if (S.cmo && S.cmi != null) { x.save(); const fs = Math.max(12, W * .034); x.font = `900 ${fs}px "Noto Sans TC",sans-serif`; x.textBaseline = "alphabetic"; const m = "拍照任務：" + PMIS[S.cmi], mm = x.measureText(m), mw = Math.min(mm.width, W * .9), bh = fs * 1.7;
+    x.fillStyle = "rgba(255,246,214,.92)"; x.beginPath(); x.roundRect ? x.roundRect(W * .04, ly, mw + fs, bh, fs * .5) : x.rect(W * .04, ly, mw + fs, bh); x.fill(); x.fillStyle = "#5a2e6b"; x.fillText(m, W * .04 + fs / 2, ly + bh / 2 + ((mm.actualBoundingBoxAscent || fs * .8) - (mm.actualBoundingBoxDescent || fs * .1)) / 2, W * .9); x.restore(); } }
 function camLoop(t) { const c = $("cov"); if (!c || document.body.dataset.v !== "cam") return; const r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
   if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } const x = c.getContext("2d"), dt = clt ? Math.min(100, t - clt) : 16; clt = t; x.clearRect(0, 0, W, H); drawOv(x, W, H, t, dt); craf = requestAnimationFrame(camLoop); }
 const CFX = (() => { try { const c = document.createElement("canvas").getContext("2d"); c.filter = "blur(1px)"; return c.filter === "blur(1px)"; } catch (e) { return false; } })();
@@ -2000,6 +2021,7 @@ document.addEventListener("click", async e => {
   if (id === "ngr") { const n = NG[rnd(NG.length)]; $("ngo").textContent = "玩這個：" + n; drum(); const g = [...document.querySelectorAll("details.gm")].find(x => x.dataset.g === n); if (g) { const c = g.closest("details.cat"); if (c) c.open = true; g.open = true; setTimeout(() => { g.scrollIntoView({behavior: "smooth", block: "center"}); g.classList.remove("flash"); void g.offsetWidth; g.classList.add("flash"); }, 80); } return; }
   if (b.dataset.cm) { S.cm = b.dataset.cm; ui.csel = null; save(); camActors(); renderCam(); return; }
   if (b.dataset.cf) { S.cf = b.dataset.cf; save(); renderCam(); return; }
+  if (b.dataset.clb) { S.clb = b.dataset.clb; save(); renderCam(); return; }
   if (b.dataset.cw) { S.cx = S.cx || {}; S.cx[b.dataset.cw] = !S.cx[b.dataset.cw]; if (D.team.every(tm => S.cx[tm.id])) S.cx[b.dataset.cw] = false; save(); camActors(); renderCam(); return; }
   if (id === "cflip") { csrc = null; $("cimg").hidden = true; cfac = cfac === "user" ? "environment" : "user"; camStart(); return; }
   if (id === "ctm") { S.ctm = !S.ctm; save(); renderCam(); return; }
